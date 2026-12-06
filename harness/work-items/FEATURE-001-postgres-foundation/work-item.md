@@ -3,7 +3,7 @@
 - Task ID：`FEATURE-001-postgres-foundation`
 - Feature ID：`FEATURE-001-postgres-foundation`
 - 风险等级：L3
-- 当前状态：`CAPABILITY_CATALOG`
+- 当前状态：`DESIGN_PACKAGE`
 - 安全影响：`SI-2`
 - 工作流状态文件：`workflow.json`
 - 任务计划文件：G3 通过后创建 `task-plan.json`
@@ -17,10 +17,11 @@
 
 ## 2. 当前阶段摘要
 
-- 当前阶段：`CAPABILITY_CATALOG`
-- 当前阶段退出条件：用户批准 G2 功能能力清单及范围。
-- 当前阶段产物：`design/02-功能分层与G1提案.md`（G1 已批准）；下一步 `design/03-功能能力清单.md`。
+- 当前阶段：`DESIGN_PACKAGE`
+- 当前阶段退出条件：完成正式设计、独立测试规范、SI-2 安全评估和 G3 追踪基线，并通过设计审查。
+- 当前阶段产物：G3 设计包草案（待创建）。
 - G1 批准：2026-12-06，`github:flyingfish57588`。
+- G2 批准：2026-12-06，`github:flyingfish57588`。
 - 已核实事实：`foundation-postgres` 为占位实现；Workspace 已声明 sqlx 0.9.1 及所需 feature；ARCH-003 要求 Foundation 只依赖 Kernel（可选）和第三方库；CI Workflow 属于信任根。
 
 ## 3. 审批关口
@@ -28,7 +29,7 @@
 | 关口 | 范围 | 状态 | 正式产物 |
 |---|---|---|---|
 | G1 | 四层职责及 Crate 划分 | 已批准（2026-12-06） | `design/02-功能分层与G1提案.md` |
-| G2 | 功能能力清单及范围 | 未到达 |  |
+| G2 | 功能能力清单及范围 | 已批准（2026-12-06） | `design/03-功能能力清单.md` |
 | G3 | 设计规范、测试规范及追踪基线 | 未到达 |  |
 | G4 | 编码实施授权 | 未到达 |  |
 
@@ -37,11 +38,16 @@
 | ID | 事项 | 推荐方案 | 影响 | 是否阻塞 | 状态 |
 |---|---|---|---|---|---|
 | Q-001 | 凭据类型封装 | 本地不透明类型 + `zeroize` | 公开 API/安全 | G3 | 待设计 |
+| Q-002 | 测试环境 TLS 关闭 | 仅测试专用、显式命名 | 测试/安全 | G3 | 待设计 |
 | Q-003 | CI PostgreSQL service | 独立 trust-root PR 添加隔离服务 | 测试/CI | G3/G4 | 待排期 |
+| Q-004 | 迁移 API 形态 | 接受所有者提供的 `Migrator`/目录配置 | 公开 API | G3 | 待设计 |
+| Q-005 | tracing/指标接入 | 首版显式 `tracing`，不引入 metrics 监听器 | 可观测性 | G3 | 待设计 |
+| Q-006 | 池默认值 | 保守默认值并在文档说明 | 运行行为 | G3 | 待设计 |
 
 ## 5. 证据与正式文档
 
 - 项目事实证据：`foundations/foundation-postgres/README.md`、`Cargo.toml`、`src/lib.rs`；`Cargo.toml` workspace sqlx 声明；ARCH-003；TEST-001；SEC-001。
+- G2 能力清单：`design/03-功能能力清单.md`（已批准，2026-12-06）。
 - 正式设计文档：尚未创建；G3 通过后进入 `docs/features/`。
 - 测试规范：尚未创建。
 - 需求交付追踪矩阵：尚未创建。
