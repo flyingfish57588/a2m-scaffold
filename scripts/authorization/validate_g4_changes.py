@@ -98,6 +98,20 @@ def json_from_git(root: Path, ref: str, path: str) -> dict[str, Any] | None:
     return value if isinstance(value, dict) else None
 
 
+def traceability_scope_changed(root: Path, base_ref: str, head_ref: str, path: str) -> bool:
+    """Return True when a traceability manifest change alters the approved scope.
+
+    G4 issuance must advance the manifest lifecycle stage from planning to
+    implementation. Stage-only changes keep the scope digest stable and are
+    permitted; any change to sources, links, tasks, tests or baseline is not.
+    """
+    base = json_from_git(root, base_ref, path)
+    head = json_from_git(root, head_ref, path)
+    if not isinstance(base, dict) or not isinstance(head, dict):
+        return True
+    return traceability_scope_digest(base) != traceability_scope_digest(head)
+
+
 def is_trust_root_path(path: str) -> bool:
     normalized = path.replace("\\", "/")
     return normalized in TRUST_ROOT_FILES or normalized.startswith(TRUST_ROOT_PREFIXES)
@@ -772,8 +786,14 @@ def validate(root: Path, base_ref: str, head_ref: str) -> tuple[list[str], list[
         artifact_changed_for_item = any(PurePosixPath(path).parent.as_posix() == PurePosixPath(workflow_path).parent.as_posix() and PurePosixPath(path).name in {"g4-approval.json", "g4-approval.json.asc"} for path in g4_artifact_changes)
 
         if artifact_changed_for_item:
-            if protected_changes or design_changes or trace_changes:
-                errors.append(f"{workflow_path}: G4 approval artifact changes must be a separate PR from design, traceability, and implementation changes")
+            trace_scope_changes = [
+                path for path in trace_changes
+                if traceability_scope_changed(root, base_ref, head_ref, path)
+            ]
+            if protected_changes or design_changes or trace_scope_changes:
+                errors.append(
+                    f"{workflow_path}: G4 approval artifact changes must be isolated from design, traceability scope, and implementation changes"
+                )
                 continue
             # G4 approval is a separate, signed transition. Keys are read only from the trusted base commit.
             with tempfile.TemporaryDirectory(prefix="g4-issue-keyring-") as key_tmp:
