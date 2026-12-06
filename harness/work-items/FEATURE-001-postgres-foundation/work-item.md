@@ -19,7 +19,7 @@
 
 - 当前阶段：`IMPLEMENTING`
 - 当前阶段退出条件：所有 Task DONE、验证证据完整、最终追踪校验通过。
-- 当前阶段产物：G4 已签名并合并；`task-plan.json` 为 approved（plan_version=1）；下一步启动已满足 DoR 的 READY Task。
+- 当前阶段产物：G4 已签名并合并；`task-plan.json` 为 approved（plan_version=1）；TASK-001 源码与单元/契约测试已完成，处于 `REVIEW`，等待实施 PR 的必需检查与合并。
 - G1/G2/G3/G4 批准：2026-12-06，`github:flyingfish57588`。
 - 追踪基线：`baseline_revision=1`；planning 校验通过。
 - 已核实事实：`foundation-postgres` 为占位实现；Workspace 已声明 sqlx 0.9.1 及所需 feature；ARCH-003 要求 Foundation 只依赖 Kernel（可选）和第三方库；CI Workflow 属于信任根。
