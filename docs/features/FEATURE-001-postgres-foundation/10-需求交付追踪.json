@@ -34,10 +34,35 @@
         "TC-003"
       ],
       "implementation_refs": {
-        "source": [],
-        "tests": []
+        "source": [
+          {
+            "path": "foundations/foundation-postgres/src/config.rs",
+            "symbol": "pub struct PostgresConfigBuilder"
+          }
+        ],
+        "tests": [
+          {
+            "path": "foundations/foundation-postgres/src/config.rs",
+            "test_name": "valid_configuration_builds",
+            "test_id": "TC-001"
+          },
+          {
+            "path": "foundations/foundation-postgres/src/config.rs",
+            "test_name": "missing_required_field_is_rejected",
+            "test_id": "TC-002"
+          },
+          {
+            "path": "foundations/foundation-postgres/src/config.rs",
+            "test_name": "defaults_match_design",
+            "test_id": "TC-003"
+          }
+        ]
       },
-      "evidence_ids": []
+      "evidence_ids": [
+        "EV-001",
+        "EV-002",
+        "EV-003"
+      ]
     },
     {
       "trace_id": "TRACE-002",
@@ -57,10 +82,29 @@
         "TC-005"
       ],
       "implementation_refs": {
-        "source": [],
-        "tests": []
+        "source": [
+          {
+            "path": "foundations/foundation-postgres/src/pool.rs",
+            "symbol": "pub async fn close"
+          }
+        ],
+        "tests": [
+          {
+            "path": "foundations/foundation-postgres/tests/pool.rs",
+            "test_name": "close_is_idempotent_and_closed_pool_rejects_acquire",
+            "test_id": "TC-004"
+          },
+          {
+            "path": "foundations/foundation-postgres/tests/pool.rs",
+            "test_name": "close_is_bounded_by_close_timeout",
+            "test_id": "TC-005"
+          }
+        ]
       },
-      "evidence_ids": []
+      "evidence_ids": [
+        "EV-004",
+        "EV-005"
+      ]
     },
     {
       "trace_id": "TRACE-003",
@@ -80,10 +124,23 @@
         "TC-006"
       ],
       "implementation_refs": {
-        "source": [],
-        "tests": []
+        "source": [
+          {
+            "path": "foundations/foundation-postgres/src/pool.rs",
+            "symbol": "acquire_timeout"
+          }
+        ],
+        "tests": [
+          {
+            "path": "foundations/foundation-postgres/tests/pool.rs",
+            "test_name": "pool_exhaustion_maps_to_acquire_timeout",
+            "test_id": "TC-006"
+          }
+        ]
       },
-      "evidence_ids": []
+      "evidence_ids": [
+        "EV-006"
+      ]
     },
     {
       "trace_id": "TRACE-004",
@@ -103,10 +160,33 @@
         "TC-008"
       ],
       "implementation_refs": {
-        "source": [],
-        "tests": []
+        "source": [
+          {
+            "path": "foundations/foundation-postgres/src/health.rs",
+            "symbol": "pub struct HealthStatus"
+          },
+          {
+            "path": "foundations/foundation-postgres/src/pool.rs",
+            "symbol": "pub async fn health_check"
+          }
+        ],
+        "tests": [
+          {
+            "path": "foundations/foundation-postgres/tests/pool.rs",
+            "test_name": "health_check_reports_healthy_status_and_stats",
+            "test_id": "TC-007"
+          },
+          {
+            "path": "foundations/foundation-postgres/tests/pool.rs",
+            "test_name": "health_check_on_closed_pool_is_bounded_and_classified",
+            "test_id": "TC-008"
+          }
+        ]
       },
-      "evidence_ids": []
+      "evidence_ids": [
+        "EV-007",
+        "EV-008"
+      ]
     },
     {
       "trace_id": "TRACE-005",
@@ -125,10 +205,23 @@
         "TC-009"
       ],
       "implementation_refs": {
-        "source": [],
-        "tests": []
+        "source": [
+          {
+            "path": "foundations/foundation-postgres/src/transaction.rs",
+            "symbol": "pub struct PostgresTransaction"
+          }
+        ],
+        "tests": [
+          {
+            "path": "foundations/foundation-postgres/tests/transaction.rs",
+            "test_name": "commit_makes_changes_visible",
+            "test_id": "TC-009"
+          }
+        ]
       },
-      "evidence_ids": []
+      "evidence_ids": [
+        "EV-009"
+      ]
     },
     {
       "trace_id": "TRACE-006",
@@ -148,10 +241,29 @@
         "TC-011"
       ],
       "implementation_refs": {
-        "source": [],
-        "tests": []
+        "source": [
+          {
+            "path": "foundations/foundation-postgres/src/transaction.rs",
+            "symbol": "pub async fn rollback"
+          }
+        ],
+        "tests": [
+          {
+            "path": "foundations/foundation-postgres/tests/transaction.rs",
+            "test_name": "rollback_hides_changes",
+            "test_id": "TC-010"
+          },
+          {
+            "path": "foundations/foundation-postgres/tests/transaction.rs",
+            "test_name": "dropped_uncommitted_transaction_rolls_back_and_releases_connection",
+            "test_id": "TC-011"
+          }
+        ]
       },
-      "evidence_ids": []
+      "evidence_ids": [
+        "EV-010",
+        "EV-011"
+      ]
     },
     {
       "trace_id": "TRACE-007",
@@ -170,10 +282,23 @@
         "TC-012"
       ],
       "implementation_refs": {
-        "source": [],
-        "tests": []
+        "source": [
+          {
+            "path": "foundations/foundation-postgres/src/sqlx_reexport.rs",
+            "symbol": "pub use sqlx"
+          }
+        ],
+        "tests": [
+          {
+            "path": "foundations/foundation-postgres/src/sqlx_reexport.rs",
+            "test_name": "curated_reexports_are_available",
+            "test_id": "TC-012"
+          }
+        ]
       },
-      "evidence_ids": []
+      "evidence_ids": [
+        "EV-012"
+      ]
     },
     {
       "trace_id": "TRACE-008",
@@ -192,10 +317,23 @@
         "TC-013"
       ],
       "implementation_refs": {
-        "source": [],
-        "tests": []
+        "source": [
+          {
+            "path": "foundations/foundation-postgres/src/pool.rs",
+            "symbol": "pub fn as_sqlx_pool"
+          }
+        ],
+        "tests": [
+          {
+            "path": "foundations/foundation-postgres/src/pool.rs",
+            "test_name": "advanced_accessors_are_available",
+            "test_id": "TC-013"
+          }
+        ]
       },
-      "evidence_ids": []
+      "evidence_ids": [
+        "EV-013"
+      ]
     },
     {
       "trace_id": "TRACE-009",
@@ -214,10 +352,23 @@
         "TC-014"
       ],
       "implementation_refs": {
-        "source": [],
-        "tests": []
+        "source": [
+          {
+            "path": "foundations/foundation-postgres/README.md",
+            "symbol": "重导出子集"
+          }
+        ],
+        "tests": [
+          {
+            "path": "foundations/foundation-postgres/tests/contract.rs",
+            "test_name": "readme_documents_curated_reexports_and_limits",
+            "test_id": "TC-014"
+          }
+        ]
       },
-      "evidence_ids": []
+      "evidence_ids": [
+        "EV-014"
+      ]
     },
     {
       "trace_id": "TRACE-010",
@@ -238,10 +389,29 @@
         "TC-016"
       ],
       "implementation_refs": {
-        "source": [],
-        "tests": []
+        "source": [
+          {
+            "path": "foundations/foundation-postgres/src/error.rs",
+            "symbol": "pub enum PostgresErrorKind"
+          }
+        ],
+        "tests": [
+          {
+            "path": "foundations/foundation-postgres/src/error.rs",
+            "test_name": "maps_driver_categories",
+            "test_id": "TC-015"
+          },
+          {
+            "path": "foundations/foundation-postgres/src/error.rs",
+            "test_name": "debug_and_display_do_not_leak_diagnostics",
+            "test_id": "TC-016"
+          }
+        ]
       },
-      "evidence_ids": []
+      "evidence_ids": [
+        "EV-015",
+        "EV-016"
+      ]
     },
     {
       "trace_id": "TRACE-011",
@@ -260,10 +430,23 @@
         "TC-017"
       ],
       "implementation_refs": {
-        "source": [],
-        "tests": []
+        "source": [
+          {
+            "path": "foundations/foundation-postgres/src/tls.rs",
+            "symbol": "pub enum TlsMode"
+          }
+        ],
+        "tests": [
+          {
+            "path": "foundations/foundation-postgres/tests/fault.rs",
+            "test_name": "verify_full_rejects_plaintext_server",
+            "test_id": "TC-017"
+          }
+        ]
       },
-      "evidence_ids": []
+      "evidence_ids": [
+        "EV-017"
+      ]
     },
     {
       "trace_id": "TRACE-012",
@@ -282,10 +465,23 @@
         "TC-018"
       ],
       "implementation_refs": {
-        "source": [],
-        "tests": []
+        "source": [
+          {
+            "path": "foundations/foundation-postgres/src/tls.rs",
+            "symbol": "DisabledForLocalTests"
+          }
+        ],
+        "tests": [
+          {
+            "path": "foundations/foundation-postgres/src/tls.rs",
+            "test_name": "default_is_verify_full",
+            "test_id": "TC-018"
+          }
+        ]
       },
-      "evidence_ids": []
+      "evidence_ids": [
+        "EV-018"
+      ]
     },
     {
       "trace_id": "TRACE-013",
@@ -306,10 +502,29 @@
         "TC-020"
       ],
       "implementation_refs": {
-        "source": [],
-        "tests": []
+        "source": [
+          {
+            "path": "foundations/foundation-postgres/src/migrate.rs",
+            "symbol": "pub async fn run_migrations"
+          }
+        ],
+        "tests": [
+          {
+            "path": "foundations/foundation-postgres/tests/migration.rs",
+            "test_name": "explicit_migrator_applies_owner_migrations",
+            "test_id": "TC-019"
+          },
+          {
+            "path": "foundations/foundation-postgres/tests/migration.rs",
+            "test_name": "pool_creation_and_health_do_not_run_migrations",
+            "test_id": "TC-020"
+          }
+        ]
       },
-      "evidence_ids": []
+      "evidence_ids": [
+        "EV-019",
+        "EV-020"
+      ]
     },
     {
       "trace_id": "TRACE-014",
@@ -331,10 +546,29 @@
         "TC-022"
       ],
       "implementation_refs": {
-        "source": [],
-        "tests": []
+        "source": [
+          {
+            "path": "foundations/foundation-postgres/src/credential.rs",
+            "symbol": "pub struct DatabasePassword"
+          }
+        ],
+        "tests": [
+          {
+            "path": "foundations/foundation-postgres/src/credential.rs",
+            "test_name": "debug_redacts_secret",
+            "test_id": "TC-021"
+          },
+          {
+            "path": "foundations/foundation-postgres/src/credential.rs",
+            "test_name": "debug_redacts_secret",
+            "test_id": "TC-022"
+          }
+        ]
       },
-      "evidence_ids": []
+      "evidence_ids": [
+        "EV-021",
+        "EV-022"
+      ]
     },
     {
       "trace_id": "TRACE-015",
@@ -353,10 +587,23 @@
         "TC-023"
       ],
       "implementation_refs": {
-        "source": [],
-        "tests": []
+        "source": [
+          {
+            "path": "foundations/foundation-postgres/src/observability.rs",
+            "symbol": "pub(crate) fn operation_span"
+          }
+        ],
+        "tests": [
+          {
+            "path": "foundations/foundation-postgres/src/observability.rs",
+            "test_name": "creates_low_cardinality_span",
+            "test_id": "TC-023"
+          }
+        ]
       },
-      "evidence_ids": []
+      "evidence_ids": [
+        "EV-023"
+      ]
     },
     {
       "trace_id": "TRACE-016",
@@ -376,10 +623,23 @@
         "TC-024"
       ],
       "implementation_refs": {
-        "source": [],
-        "tests": []
+        "source": [
+          {
+            "path": "foundations/foundation-postgres/src/retry.rs",
+            "symbol": "pub struct RetryPolicy"
+          }
+        ],
+        "tests": [
+          {
+            "path": "foundations/foundation-postgres/src/retry.rs",
+            "test_name": "retries_only_transient_errors_and_respects_attempt_limit",
+            "test_id": "TC-024"
+          }
+        ]
       },
-      "evidence_ids": []
+      "evidence_ids": [
+        "EV-024"
+      ]
     },
     {
       "trace_id": "TRACE-017",
@@ -403,7 +663,10 @@
         "source": [],
         "tests": []
       },
-      "evidence_ids": []
+      "evidence_ids": [
+        "EV-025",
+        "EV-031"
+      ]
     },
     {
       "trace_id": "TRACE-018",
@@ -429,10 +692,47 @@
         "TC-030"
       ],
       "implementation_refs": {
-        "source": [],
-        "tests": []
+        "source": [
+          {
+            "path": "foundations/foundation-postgres/src/pool.rs",
+            "symbol": "health_check_timeout"
+          }
+        ],
+        "tests": [
+          {
+            "path": "foundations/foundation-postgres/tests/pool.rs",
+            "test_name": "isolated_database_supports_pool_create_health_and_close",
+            "test_id": "TC-026"
+          },
+          {
+            "path": "foundations/foundation-postgres/tests/transaction.rs",
+            "test_name": "commit_makes_changes_visible",
+            "test_id": "TC-027"
+          },
+          {
+            "path": "foundations/foundation-postgres/tests/migration.rs",
+            "test_name": "explicit_migrator_applies_owner_migrations",
+            "test_id": "TC-028"
+          },
+          {
+            "path": "foundations/foundation-postgres/tests/pool.rs",
+            "test_name": "connection_refusal_is_classified_and_service_recovers",
+            "test_id": "TC-029"
+          },
+          {
+            "path": "foundations/foundation-postgres/tests/fault.rs",
+            "test_name": "tls_failure_and_connection_interruption_are_classified",
+            "test_id": "TC-030"
+          }
+        ]
       },
-      "evidence_ids": []
+      "evidence_ids": [
+        "EV-026",
+        "EV-027",
+        "EV-028",
+        "EV-029",
+        "EV-030"
+      ]
     },
     {
       "trace_id": "TRACE-019",
@@ -451,10 +751,23 @@
         "TC-032"
       ],
       "implementation_refs": {
-        "source": [],
-        "tests": []
+        "source": [
+          {
+            "path": "foundations/foundation-postgres/Cargo.toml",
+            "symbol": "sqlx.workspace"
+          }
+        ],
+        "tests": [
+          {
+            "path": "foundations/foundation-postgres/tests/architecture.rs",
+            "test_name": "crate_depends_only_on_approved_third_party_libraries",
+            "test_id": "TC-032"
+          }
+        ]
       },
-      "evidence_ids": []
+      "evidence_ids": [
+        "EV-032"
+      ]
     },
     {
       "trace_id": "TRACE-020",
@@ -476,11 +789,405 @@
         "TC-034"
       ],
       "implementation_refs": {
-        "source": [],
-        "tests": []
+        "source": [
+          {
+            "path": "foundations/foundation-postgres/README.md",
+            "symbol": "兼容原则"
+          }
+        ],
+        "tests": [
+          {
+            "path": "foundations/foundation-postgres/tests/contract.rs",
+            "test_name": "readme_covers_required_operational_topics",
+            "test_id": "TC-033"
+          },
+          {
+            "path": "foundations/foundation-postgres/tests/contract.rs",
+            "test_name": "readme_documents_compatibility_policy",
+            "test_id": "TC-034"
+          }
+        ]
       },
-      "evidence_ids": []
+      "evidence_ids": [
+        "EV-033",
+        "EV-034"
+      ]
     }
   ],
-  "evidence": []
+  "evidence": [
+    {
+      "id": "EV-001",
+      "task_id": "TASK-001",
+      "test_id": "TC-001",
+      "kind": "automated-unit",
+      "status": "passed",
+      "command": "cargo test --locked -p foundation-postgres --features integration-tests",
+      "executed_at": "2026-12-06T13:15:22Z",
+      "commit": "484b6c3848ca01b47312444985baf8cda9b782c15df1bdb3327148b9c3d89769",
+      "artifact_path": "docs/features/FEATURE-001-postgres-foundation/10-需求交付追踪.json"
+    },
+    {
+      "id": "EV-002",
+      "task_id": "TASK-001",
+      "test_id": "TC-002",
+      "kind": "automated-unit",
+      "status": "passed",
+      "command": "cargo test --locked -p foundation-postgres --features integration-tests",
+      "executed_at": "2026-12-06T13:15:22Z",
+      "commit": "484b6c3848ca01b47312444985baf8cda9b782c15df1bdb3327148b9c3d89769",
+      "artifact_path": "docs/features/FEATURE-001-postgres-foundation/10-需求交付追踪.json"
+    },
+    {
+      "id": "EV-003",
+      "task_id": "TASK-001",
+      "test_id": "TC-003",
+      "kind": "automated-unit",
+      "status": "passed",
+      "command": "cargo test --locked -p foundation-postgres --features integration-tests",
+      "executed_at": "2026-12-06T13:15:22Z",
+      "commit": "484b6c3848ca01b47312444985baf8cda9b782c15df1bdb3327148b9c3d89769",
+      "artifact_path": "docs/features/FEATURE-001-postgres-foundation/10-需求交付追踪.json"
+    },
+    {
+      "id": "EV-004",
+      "task_id": "TASK-002",
+      "test_id": "TC-004",
+      "kind": "automated-integration",
+      "status": "passed",
+      "command": "TEST_DATABASE_URL=<isolated-postgres> cargo test --locked -p foundation-postgres --features integration-tests",
+      "executed_at": "2026-12-06T13:15:22Z",
+      "commit": "484b6c3848ca01b47312444985baf8cda9b782c15df1bdb3327148b9c3d89769",
+      "artifact_path": "docs/features/FEATURE-001-postgres-foundation/10-需求交付追踪.json"
+    },
+    {
+      "id": "EV-005",
+      "task_id": "TASK-002",
+      "test_id": "TC-005",
+      "kind": "automated-integration",
+      "status": "passed",
+      "command": "TEST_DATABASE_URL=<isolated-postgres> cargo test --locked -p foundation-postgres --features integration-tests",
+      "executed_at": "2026-12-06T13:15:22Z",
+      "commit": "484b6c3848ca01b47312444985baf8cda9b782c15df1bdb3327148b9c3d89769",
+      "artifact_path": "docs/features/FEATURE-001-postgres-foundation/10-需求交付追踪.json"
+    },
+    {
+      "id": "EV-006",
+      "task_id": "TASK-002",
+      "test_id": "TC-006",
+      "kind": "fault-injection",
+      "status": "passed",
+      "command": "TEST_DATABASE_URL=<isolated-postgres> cargo test --locked -p foundation-postgres --features integration-tests",
+      "executed_at": "2026-12-06T13:15:22Z",
+      "commit": "484b6c3848ca01b47312444985baf8cda9b782c15df1bdb3327148b9c3d89769",
+      "artifact_path": "docs/features/FEATURE-001-postgres-foundation/10-需求交付追踪.json"
+    },
+    {
+      "id": "EV-007",
+      "task_id": "TASK-002",
+      "test_id": "TC-007",
+      "kind": "automated-integration",
+      "status": "passed",
+      "command": "TEST_DATABASE_URL=<isolated-postgres> cargo test --locked -p foundation-postgres --features integration-tests",
+      "executed_at": "2026-12-06T13:15:22Z",
+      "commit": "484b6c3848ca01b47312444985baf8cda9b782c15df1bdb3327148b9c3d89769",
+      "artifact_path": "docs/features/FEATURE-001-postgres-foundation/10-需求交付追踪.json"
+    },
+    {
+      "id": "EV-008",
+      "task_id": "TASK-002",
+      "test_id": "TC-008",
+      "kind": "fault-injection",
+      "status": "passed",
+      "command": "TEST_DATABASE_URL=<isolated-postgres> cargo test --locked -p foundation-postgres --features integration-tests",
+      "executed_at": "2026-12-06T13:15:22Z",
+      "commit": "484b6c3848ca01b47312444985baf8cda9b782c15df1bdb3327148b9c3d89769",
+      "artifact_path": "docs/features/FEATURE-001-postgres-foundation/10-需求交付追踪.json"
+    },
+    {
+      "id": "EV-009",
+      "task_id": "TASK-002",
+      "test_id": "TC-009",
+      "kind": "automated-integration",
+      "status": "passed",
+      "command": "TEST_DATABASE_URL=<isolated-postgres> cargo test --locked -p foundation-postgres --features integration-tests",
+      "executed_at": "2026-12-06T13:15:22Z",
+      "commit": "484b6c3848ca01b47312444985baf8cda9b782c15df1bdb3327148b9c3d89769",
+      "artifact_path": "docs/features/FEATURE-001-postgres-foundation/10-需求交付追踪.json"
+    },
+    {
+      "id": "EV-010",
+      "task_id": "TASK-002",
+      "test_id": "TC-010",
+      "kind": "automated-integration",
+      "status": "passed",
+      "command": "TEST_DATABASE_URL=<isolated-postgres> cargo test --locked -p foundation-postgres --features integration-tests",
+      "executed_at": "2026-12-06T13:15:22Z",
+      "commit": "484b6c3848ca01b47312444985baf8cda9b782c15df1bdb3327148b9c3d89769",
+      "artifact_path": "docs/features/FEATURE-001-postgres-foundation/10-需求交付追踪.json"
+    },
+    {
+      "id": "EV-011",
+      "task_id": "TASK-002",
+      "test_id": "TC-011",
+      "kind": "automated-integration",
+      "status": "passed",
+      "command": "TEST_DATABASE_URL=<isolated-postgres> cargo test --locked -p foundation-postgres --features integration-tests",
+      "executed_at": "2026-12-06T13:15:22Z",
+      "commit": "484b6c3848ca01b47312444985baf8cda9b782c15df1bdb3327148b9c3d89769",
+      "artifact_path": "docs/features/FEATURE-001-postgres-foundation/10-需求交付追踪.json"
+    },
+    {
+      "id": "EV-012",
+      "task_id": "TASK-001",
+      "test_id": "TC-012",
+      "kind": "contract-unit",
+      "status": "passed",
+      "command": "cargo test --locked -p foundation-postgres --features integration-tests",
+      "executed_at": "2026-12-06T13:15:22Z",
+      "commit": "484b6c3848ca01b47312444985baf8cda9b782c15df1bdb3327148b9c3d89769",
+      "artifact_path": "docs/features/FEATURE-001-postgres-foundation/10-需求交付追踪.json"
+    },
+    {
+      "id": "EV-013",
+      "task_id": "TASK-001",
+      "test_id": "TC-013",
+      "kind": "contract-unit",
+      "status": "passed",
+      "command": "cargo test --locked -p foundation-postgres --features integration-tests",
+      "executed_at": "2026-12-06T13:15:22Z",
+      "commit": "484b6c3848ca01b47312444985baf8cda9b782c15df1bdb3327148b9c3d89769",
+      "artifact_path": "docs/features/FEATURE-001-postgres-foundation/10-需求交付追踪.json"
+    },
+    {
+      "id": "EV-014",
+      "task_id": "TASK-003",
+      "test_id": "TC-014",
+      "kind": "documentation-contract",
+      "status": "passed",
+      "command": "bash scripts/quality/check_all.sh",
+      "executed_at": "2026-12-06T13:15:29Z",
+      "commit": "484b6c3848ca01b47312444985baf8cda9b782c15df1bdb3327148b9c3d89769",
+      "artifact_path": "docs/features/FEATURE-001-postgres-foundation/10-需求交付追踪.json"
+    },
+    {
+      "id": "EV-015",
+      "task_id": "TASK-001",
+      "test_id": "TC-015",
+      "kind": "automated-unit",
+      "status": "passed",
+      "command": "cargo test --locked -p foundation-postgres --features integration-tests",
+      "executed_at": "2026-12-06T13:15:22Z",
+      "commit": "484b6c3848ca01b47312444985baf8cda9b782c15df1bdb3327148b9c3d89769",
+      "artifact_path": "docs/features/FEATURE-001-postgres-foundation/10-需求交付追踪.json"
+    },
+    {
+      "id": "EV-016",
+      "task_id": "TASK-001",
+      "test_id": "TC-016",
+      "kind": "automated-unit",
+      "status": "passed",
+      "command": "cargo test --locked -p foundation-postgres --features integration-tests",
+      "executed_at": "2026-12-06T13:15:22Z",
+      "commit": "484b6c3848ca01b47312444985baf8cda9b782c15df1bdb3327148b9c3d89769",
+      "artifact_path": "docs/features/FEATURE-001-postgres-foundation/10-需求交付追踪.json"
+    },
+    {
+      "id": "EV-017",
+      "task_id": "TASK-002",
+      "test_id": "TC-017",
+      "kind": "fault-injection",
+      "status": "passed",
+      "command": "TEST_DATABASE_URL=<isolated-postgres> cargo test --locked -p foundation-postgres --features integration-tests",
+      "executed_at": "2026-12-06T13:15:22Z",
+      "commit": "484b6c3848ca01b47312444985baf8cda9b782c15df1bdb3327148b9c3d89769",
+      "artifact_path": "docs/features/FEATURE-001-postgres-foundation/10-需求交付追踪.json"
+    },
+    {
+      "id": "EV-018",
+      "task_id": "TASK-001",
+      "test_id": "TC-018",
+      "kind": "unit-feature-gated",
+      "status": "passed",
+      "command": "cargo test --locked -p foundation-postgres --features integration-tests",
+      "executed_at": "2026-12-06T13:15:22Z",
+      "commit": "484b6c3848ca01b47312444985baf8cda9b782c15df1bdb3327148b9c3d89769",
+      "artifact_path": "docs/features/FEATURE-001-postgres-foundation/10-需求交付追踪.json"
+    },
+    {
+      "id": "EV-019",
+      "task_id": "TASK-002",
+      "test_id": "TC-019",
+      "kind": "automated-integration",
+      "status": "passed",
+      "command": "TEST_DATABASE_URL=<isolated-postgres> cargo test --locked -p foundation-postgres --features integration-tests",
+      "executed_at": "2026-12-06T13:15:22Z",
+      "commit": "484b6c3848ca01b47312444985baf8cda9b782c15df1bdb3327148b9c3d89769",
+      "artifact_path": "docs/features/FEATURE-001-postgres-foundation/10-需求交付追踪.json"
+    },
+    {
+      "id": "EV-020",
+      "task_id": "TASK-002",
+      "test_id": "TC-020",
+      "kind": "automated-integration",
+      "status": "passed",
+      "command": "TEST_DATABASE_URL=<isolated-postgres> cargo test --locked -p foundation-postgres --features integration-tests",
+      "executed_at": "2026-12-06T13:15:22Z",
+      "commit": "484b6c3848ca01b47312444985baf8cda9b782c15df1bdb3327148b9c3d89769",
+      "artifact_path": "docs/features/FEATURE-001-postgres-foundation/10-需求交付追踪.json"
+    },
+    {
+      "id": "EV-021",
+      "task_id": "TASK-001",
+      "test_id": "TC-021",
+      "kind": "automated-unit",
+      "status": "passed",
+      "command": "cargo test --locked -p foundation-postgres --features integration-tests",
+      "executed_at": "2026-12-06T13:15:22Z",
+      "commit": "484b6c3848ca01b47312444985baf8cda9b782c15df1bdb3327148b9c3d89769",
+      "artifact_path": "docs/features/FEATURE-001-postgres-foundation/10-需求交付追踪.json"
+    },
+    {
+      "id": "EV-022",
+      "task_id": "TASK-001",
+      "test_id": "TC-022",
+      "kind": "automated-unit",
+      "status": "passed",
+      "command": "cargo test --locked -p foundation-postgres --features integration-tests",
+      "executed_at": "2026-12-06T13:15:22Z",
+      "commit": "484b6c3848ca01b47312444985baf8cda9b782c15df1bdb3327148b9c3d89769",
+      "artifact_path": "docs/features/FEATURE-001-postgres-foundation/10-需求交付追踪.json"
+    },
+    {
+      "id": "EV-023",
+      "task_id": "TASK-001",
+      "test_id": "TC-023",
+      "kind": "automated-unit",
+      "status": "passed",
+      "command": "cargo test --locked -p foundation-postgres --features integration-tests",
+      "executed_at": "2026-12-06T13:15:22Z",
+      "commit": "484b6c3848ca01b47312444985baf8cda9b782c15df1bdb3327148b9c3d89769",
+      "artifact_path": "docs/features/FEATURE-001-postgres-foundation/10-需求交付追踪.json"
+    },
+    {
+      "id": "EV-024",
+      "task_id": "TASK-001",
+      "test_id": "TC-024",
+      "kind": "automated-unit",
+      "status": "passed",
+      "command": "cargo test --locked -p foundation-postgres --features integration-tests",
+      "executed_at": "2026-12-06T13:15:22Z",
+      "commit": "484b6c3848ca01b47312444985baf8cda9b782c15df1bdb3327148b9c3d89769",
+      "artifact_path": "docs/features/FEATURE-001-postgres-foundation/10-需求交付追踪.json"
+    },
+    {
+      "id": "EV-025",
+      "task_id": "TASK-004",
+      "test_id": "TC-025",
+      "kind": "automated-unit-suite",
+      "status": "passed",
+      "command": "cargo test --locked -p foundation-postgres --features integration-tests",
+      "executed_at": "2026-12-06T13:15:22Z",
+      "commit": "484b6c3848ca01b47312444985baf8cda9b782c15df1bdb3327148b9c3d89769",
+      "artifact_path": "docs/features/FEATURE-001-postgres-foundation/10-需求交付追踪.json"
+    },
+    {
+      "id": "EV-026",
+      "task_id": "TASK-002",
+      "test_id": "TC-026",
+      "kind": "automated-integration",
+      "status": "passed",
+      "command": "TEST_DATABASE_URL=<isolated-postgres> cargo test --locked -p foundation-postgres --features integration-tests",
+      "executed_at": "2026-12-06T13:15:22Z",
+      "commit": "484b6c3848ca01b47312444985baf8cda9b782c15df1bdb3327148b9c3d89769",
+      "artifact_path": "docs/features/FEATURE-001-postgres-foundation/10-需求交付追踪.json"
+    },
+    {
+      "id": "EV-027",
+      "task_id": "TASK-002",
+      "test_id": "TC-027",
+      "kind": "automated-integration",
+      "status": "passed",
+      "command": "TEST_DATABASE_URL=<isolated-postgres> cargo test --locked -p foundation-postgres --features integration-tests",
+      "executed_at": "2026-12-06T13:15:22Z",
+      "commit": "484b6c3848ca01b47312444985baf8cda9b782c15df1bdb3327148b9c3d89769",
+      "artifact_path": "docs/features/FEATURE-001-postgres-foundation/10-需求交付追踪.json"
+    },
+    {
+      "id": "EV-028",
+      "task_id": "TASK-002",
+      "test_id": "TC-028",
+      "kind": "automated-integration",
+      "status": "passed",
+      "command": "TEST_DATABASE_URL=<isolated-postgres> cargo test --locked -p foundation-postgres --features integration-tests",
+      "executed_at": "2026-12-06T13:15:22Z",
+      "commit": "484b6c3848ca01b47312444985baf8cda9b782c15df1bdb3327148b9c3d89769",
+      "artifact_path": "docs/features/FEATURE-001-postgres-foundation/10-需求交付追踪.json"
+    },
+    {
+      "id": "EV-029",
+      "task_id": "TASK-002",
+      "test_id": "TC-029",
+      "kind": "fault-injection",
+      "status": "passed",
+      "command": "TEST_DATABASE_URL=<isolated-postgres> cargo test --locked -p foundation-postgres --features integration-tests",
+      "executed_at": "2026-12-06T13:15:22Z",
+      "commit": "484b6c3848ca01b47312444985baf8cda9b782c15df1bdb3327148b9c3d89769",
+      "artifact_path": "docs/features/FEATURE-001-postgres-foundation/10-需求交付追踪.json"
+    },
+    {
+      "id": "EV-030",
+      "task_id": "TASK-002",
+      "test_id": "TC-030",
+      "kind": "fault-injection",
+      "status": "passed",
+      "command": "TEST_DATABASE_URL=<isolated-postgres> cargo test --locked -p foundation-postgres --features integration-tests",
+      "executed_at": "2026-12-06T13:15:22Z",
+      "commit": "484b6c3848ca01b47312444985baf8cda9b782c15df1bdb3327148b9c3d89769",
+      "artifact_path": "docs/features/FEATURE-001-postgres-foundation/10-需求交付追踪.json"
+    },
+    {
+      "id": "EV-031",
+      "task_id": "TASK-004",
+      "test_id": "TC-031",
+      "kind": "ci-service",
+      "status": "blocked",
+      "command": "not executed: CI PostgreSQL service pending separate trust-root PR D-001",
+      "executed_at": "2026-12-06T13:15:29Z",
+      "commit": "484b6c3848ca01b47312444985baf8cda9b782c15df1bdb3327148b9c3d89769",
+      "artifact_path": "docs/features/FEATURE-001-postgres-foundation/10-需求交付追踪.json"
+    },
+    {
+      "id": "EV-032",
+      "task_id": "TASK-001",
+      "test_id": "TC-032",
+      "kind": "architecture-check",
+      "status": "passed",
+      "command": "bash scripts/quality/check_all.sh",
+      "executed_at": "2026-12-06T13:15:29Z",
+      "commit": "484b6c3848ca01b47312444985baf8cda9b782c15df1bdb3327148b9c3d89769",
+      "artifact_path": "docs/features/FEATURE-001-postgres-foundation/10-需求交付追踪.json"
+    },
+    {
+      "id": "EV-033",
+      "task_id": "TASK-003",
+      "test_id": "TC-033",
+      "kind": "documentation-contract",
+      "status": "passed",
+      "command": "bash scripts/quality/check_all.sh",
+      "executed_at": "2026-12-06T13:15:29Z",
+      "commit": "484b6c3848ca01b47312444985baf8cda9b782c15df1bdb3327148b9c3d89769",
+      "artifact_path": "docs/features/FEATURE-001-postgres-foundation/10-需求交付追踪.json"
+    },
+    {
+      "id": "EV-034",
+      "task_id": "TASK-003",
+      "test_id": "TC-034",
+      "kind": "documentation-contract",
+      "status": "passed",
+      "command": "bash scripts/quality/check_all.sh",
+      "executed_at": "2026-12-06T13:15:29Z",
+      "commit": "484b6c3848ca01b47312444985baf8cda9b782c15df1bdb3327148b9c3d89769",
+      "artifact_path": "docs/features/FEATURE-001-postgres-foundation/10-需求交付追踪.json"
+    }
+  ]
 }

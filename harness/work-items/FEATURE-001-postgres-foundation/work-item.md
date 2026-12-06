@@ -17,12 +17,12 @@
 
 ## 2. 当前阶段摘要
 
-- 当前阶段：`IMPLEMENTING`
-- 当前阶段退出条件：所有 Task DONE、验证证据完整、最终追踪校验通过。
-- 当前阶段产物：G4 已签名并合并；`task-plan.json` 为 approved（plan_version=1）；TASK-001 源码与单元/契约测试已完成，处于 `REVIEW`，等待实施 PR 的必需检查与合并。
+- 当前阶段：`VERIFYING`
+- 当前阶段退出条件：TASK-004 DONE、TC-031 在 CI PostgreSQL service 上通过、最终追踪校验通过。
+- 当前阶段产物：TASK-001/002/003 已 `DONE`；TASK-004 `IN_PROGRESS`；EV-001~EV-034 已记录；本地隔离 PostgreSQL 17.9 上 15 个集成/故障测试通过。
 - G1/G2/G3/G4 批准：2026-12-06，`github:flyingfish57588`。
-- 追踪基线：`baseline_revision=1`；planning 校验通过。
-- 已核实事实：`foundation-postgres` 为占位实现；Workspace 已声明 sqlx 0.9.1 及所需 feature；ARCH-003 要求 Foundation 只依赖 Kernel（可选）和第三方库；CI Workflow 属于信任根。
+- 追踪基线：`baseline_revision=1`；implementation 阶段校验通过。
+- 已核实事实：`foundation-postgres` 已实现配置、池、健康检查、事务、迁移、TLS、错误、重试与受控重导出；Workspace 声明 sqlx 0.9.1；ARCH-003 要求 Foundation 只依赖 Kernel（可选）和第三方库；CI Workflow 属于信任根。
 
 ## 3. 审批关口
 
@@ -37,27 +37,27 @@
 
 | ID | 事项 | 推荐方案 | 影响 | 是否阻塞 | 状态 |
 |---|---|---|---|---|---|
-| D-001 | CI PostgreSQL service | 独立 trust-root PR 添加隔离服务 | TASK-002/004 集成测试 EV | 执行前 | 待排期 |
-| D-002 | cargo audit/cargo deny 未安装 | G4 前记录未执行或补充批准工具 | 安全验证 | G4 | 待处理 |
+| D-001 | CI PostgreSQL service | 独立 trust-root PR 添加隔离服务 | TASK-004/TC-031 的 CI EV；本地隔离实例已执行其余集成测试 | 是 | 阻塞 TASK-004 |
+| D-002 | cargo audit/cargo deny 未安装 | 记录未执行，不以其他检查冒充 | 安全验证 | 否 | 已记录未执行 |
 
 ## 5. 证据与正式文档
 
 - 项目事实证据：`foundations/foundation-postgres/README.md`、`Cargo.toml`、`src/lib.rs`；`Cargo.toml` workspace sqlx 声明；ARCH-003；TEST-001；SEC-001。
 - 正式设计文档包：`docs/features/FEATURE-001-postgres-foundation/`（README、01-需求规格与验收、02-功能分层与Crate划分、03-功能能力清单、04-安全影响评估、05-技术设计、06-测试规范、07-设计审查与G3批准）。
 - 正式测试规范：`docs/features/FEATURE-001-postgres-foundation/06-测试规范.md`（TC-001~034）。
-- 需求交付追踪矩阵：`docs/features/FEATURE-001-postgres-foundation/10-需求交付追踪.json`（stage=planning，baseline_revision=1）。
-- 唯一任务计划：`task-plan.json`（plan_version=1，status=approved，3 Work Packages / 4 Tasks）。
+- 需求交付追踪矩阵：`docs/features/FEATURE-001-postgres-foundation/10-需求交付追踪.json`（stage=implementation，baseline_revision=1，20 条关系与 EV-001~EV-034）。
+- 唯一任务计划：`task-plan.json`（plan_version=1，status=in_progress，3 Work Packages / 4 Tasks；TASK-001~003 DONE，TASK-004 IN_PROGRESS）。
 - G4 审批工件：`g4-approval.json` + `g4-approval.json.asc`（`approved_by=github:flyingfish57588`，有效期至 2026-12-13T12:52:30Z）。
 - 追踪基线版本：1。
-- 验证报告：尚未创建（G4 后）。
+- 验证证据：EV-001~EV-034 记录于追踪矩阵；TC-031 为 `blocked`（D-001），不得报告为通过。
 - 审查报告：G3 审查记录见 `07-设计审查与G3批准.md`。
 
 ## 6. 任务拆解与执行计划
 
-- 当前计划版本：1（status=approved）。
+- 当前计划版本：1（status=in_progress）。
 - 追踪基线版本：1。
 - G4 批准的 Plan Version / baseline_revision：1 / 1。
-- Work Package / Task 数量：3 / 4。
+- Work Package / Task 数量：3 / 4；TASK-001~003 DONE，TASK-004 IN_PROGRESS。
 - 任务计划校验结果：`validate_task_plan.py` PASS；`validate_traceability.py --all` PASS（implementation 阶段）。
 - 任务计划文件：`task-plan.json`。
 
