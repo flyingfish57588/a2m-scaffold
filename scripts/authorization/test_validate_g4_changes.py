@@ -268,6 +268,36 @@ class G4ChangeAuthorizationTests(unittest.TestCase):
         self.assertEqual(errors, [], errors)
         self.assertEqual(paths, [])
 
+    def test_initial_g4_issuance_allows_stage_only_traceability_transition(self) -> None:
+        self._reset_to_wait_g4_base()
+        self._issue_g4_in_head()
+        trace_file = self.root / self.trace_path
+        trace = json.loads(trace_file.read_text(encoding="utf-8"))
+        trace["stage"] = "implementation"
+        trace_file.write_text(json.dumps(trace, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        self._git("add", ".")
+        self._git("commit", "--amend", "--no-edit", "-q")
+        head = self._git("rev-parse", "HEAD").strip()
+        errors, paths = validate(self.root, self.base, head)
+        self.assertEqual(errors, [], errors)
+        self.assertEqual(paths, [])
+
+    def test_initial_g4_issuance_rejects_traceability_scope_change(self) -> None:
+        self._reset_to_wait_g4_base()
+        self._issue_g4_in_head()
+        trace_file = self.root / self.trace_path
+        trace = json.loads(trace_file.read_text(encoding="utf-8"))
+        trace["links"][0]["test_ids"] = ["TC-001", "TC-999"]
+        trace_file.write_text(json.dumps(trace, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        self._git("add", ".")
+        self._git("commit", "--amend", "--no-edit", "-q")
+        head = self._git("rev-parse", "HEAD").strip()
+        errors, _ = validate(self.root, self.base, head)
+        self.assertTrue(
+            any("isolated from design, traceability scope" in item or "traceability scope changed" in item for item in errors),
+            errors,
+        )
+
     def test_initial_g4_issuance_requires_g1_g3_approved_on_base(self) -> None:
         self._reset_to_wait_g4_base()
         workflow_path = self.root / "harness/work-items/FEATURE-DEMO-001/workflow.json"
