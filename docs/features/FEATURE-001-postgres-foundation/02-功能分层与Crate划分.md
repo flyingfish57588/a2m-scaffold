@@ -1,8 +1,18 @@
-# 功能分层与 G1 提案：Foundation PostgreSQL 通用持久化封装
+---
+id: FEATURE-001-G1
+title: 功能分层与 Crate 划分 - Foundation PostgreSQL 通用持久化封装
+version: V1.0.0
+status: active
+owner: project-engineering
+created: 2026-12-06
+updated: 2026-12-06
+---
+
+# 功能分层与 Crate 划分：Foundation PostgreSQL 通用持久化封装
 
 - Feature ID：`FEATURE-001-postgres-foundation`
-- 阶段：`ARCHITECTURE_PROPOSAL` / `WAIT_G1`
-- 状态：待 G1 批准
+- 阶段：G1 已批准（2026-12-06）
+- 状态：已批准
 - 风险等级：`L3`
 - 安全影响：`SI-2`
 
@@ -69,13 +79,13 @@ foundation-postgres
 | 迁移执行误用 | 可能执行非所有者迁移或自动运行 | 仅显式调用；迁移文件由所有者提供；文档和测试约束 |
 | 事务/池超时语义复杂 | 取消、重试和资源释放行为不确定 | G3 明确超时/取消/关闭语义；故障测试覆盖 |
 
-## 6. G1 请求
+## 6. G1 批准记录
 
-请确认以下 G1 范围：
+已批准的 G1 范围：
 
 1. 四层职责：Business/Platform 不适用；Foundation 由 `foundation-postgres` 承担；Host 集成不在本 Feature。
 2. 复用现有 `foundation-postgres`，不创建新 crate。
 3. 不依赖任何项目 crate（包括 `platform-kernel`，除非 G3 重新批准）。
 4. 范围为连接池、配置、健康检查、低层事务/执行、最小迁移执行器、错误/脱敏、TLS、超时、受控 sqlx 暴露、集成测试和文档；不包含业务语义、Secret Provider、ORM、自动迁移和非幂等写重试。
 
-G1 状态：`approved`（2026-12-06，`github:flyingfish57588`）。批准范围：仅 Foundation 层；复用 `foundation-postgres`；不新增 crate；不依赖项目 crate；Host 集成不在本 Feature。下一步进入 G2 功能能力清单。
+G1 状态：`approved`（2026-12-06，`github:flyingfish57588`）。批准范围：仅 Foundation 层；复用 `foundation-postgres`；不新增 crate；不依赖项目 crate；Host 集成不在本 Feature。G2 能力清单见 `03-功能能力清单.md`。
