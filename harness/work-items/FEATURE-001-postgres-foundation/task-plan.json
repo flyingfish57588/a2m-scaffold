@@ -1,0 +1,393 @@
+{
+  "schema_version": "1.0",
+  "feature_id": "FEATURE-001-postgres-foundation",
+  "plan_version": 1,
+  "status": "review",
+  "approval": {
+    "approved_by": "",
+    "approved_at": "",
+    "approved_scope": "",
+    "approval_artifact": "",
+    "approved_traceability_revision": null
+  },
+  "work_packages": [
+    {
+      "id": "WP-001",
+      "title": "Foundation source implementation",
+      "objective": "Deliver the approved foundation-postgres source API and unit/contract behavior.",
+      "deliverables": [
+        "Cargo/dependency setup",
+        "foundation-postgres source",
+        "unit/contract tests"
+      ],
+      "exit_criteria": [
+        "source compiles",
+        "unit/contract tests pass",
+        "no project crate dependencies"
+      ],
+      "task_ids": [
+        "TASK-001"
+      ]
+    },
+    {
+      "id": "WP-002",
+      "title": "Integration and fault verification",
+      "objective": "Prove real PostgreSQL pool/transaction/migration/TLS/fault behavior with isolated tests.",
+      "deliverables": [
+        "tests/**",
+        "integration/fault evidence"
+      ],
+      "exit_criteria": [
+        "isolated PostgreSQL integration and fault tests pass"
+      ],
+      "task_ids": [
+        "TASK-002"
+      ]
+    },
+    {
+      "id": "WP-003",
+      "title": "Documentation and final verification",
+      "objective": "Document the public contract and complete traceability/EV evidence.",
+      "deliverables": [
+        "README/compatibility policy",
+        "updated traceability matrix and EV"
+      ],
+      "exit_criteria": [
+        "docs review passes",
+        "traceability and evidence complete"
+      ],
+      "task_ids": [
+        "TASK-003",
+        "TASK-004"
+      ]
+    }
+  ],
+  "tasks": [
+    {
+      "id": "TASK-001",
+      "work_package_id": "WP-001",
+      "title": "Implement foundation PostgreSQL technical source",
+      "objective": "Implement the approved Foundation PostgreSQL API and unit/contract behavior in one cohesive crate slice.",
+      "scope": {
+        "in_scope": [
+          "PostgresConfig/Builder and PoolConfig validation",
+          "DatabasePassword zeroize and redacted Debug",
+          "TlsMode verify-full and test-only feature",
+          "PostgresError taxonomy/redaction",
+          "Pool lifecycle, health check, advanced accessor",
+          "Transaction commit/rollback",
+          "Migration execution mechanism",
+          "Retry policy and tracing helpers",
+          "Curated sqlx re-exports",
+          "lib.rs public API wiring and unit/contract tests"
+        ],
+        "out_of_scope": [
+          "Integration/fault tests under tests/**",
+          "README",
+          "traceability matrix",
+          "CI workflow",
+          "Apps integration"
+        ]
+      },
+      "crates": [
+        "foundation-postgres"
+      ],
+      "depends_on": [],
+      "inputs": [
+        "G3 DSN-001~DSN-014",
+        "G2 CAP-001~CAP-027",
+        "Workspace sqlx 0.9.1 features",
+        "ARCH-003",
+        "SEC-001"
+      ],
+      "outputs": [
+        "Cargo.toml/Cargo.lock with sqlx/thiserror/tokio/tracing/zeroize",
+        "src/config.rs",
+        "src/credential.rs",
+        "src/tls.rs",
+        "src/error.rs",
+        "src/pool.rs",
+        "src/health.rs",
+        "src/transaction.rs",
+        "src/migrate.rs",
+        "src/retry.rs",
+        "src/observability.rs",
+        "src/sqlx_reexport.rs",
+        "src/lib.rs",
+        "unit/contract tests"
+      ],
+      "acceptance_criteria": [
+        "cargo test -p foundation-postgres --lib passes",
+        "cargo clippy -p foundation-postgres --all-targets -- -D warnings passes",
+        "cargo fmt --all -- --check passes",
+        "scripts/architecture/check_workspace_boundaries.py passes",
+        "public API matches DSN-001~DSN-014; no unsafe/floats/unwrap/expect/panic in production"
+      ],
+      "test_ids": [
+        "TC-001",
+        "TC-002",
+        "TC-003",
+        "TC-012",
+        "TC-013",
+        "TC-015",
+        "TC-016",
+        "TC-018",
+        "TC-021",
+        "TC-022",
+        "TC-023",
+        "TC-024",
+        "TC-032"
+      ],
+      "risk": "L3",
+      "size": "L",
+      "exclusive_resources": [
+        "module:foundation-postgres",
+        "file:foundations/foundation-postgres/Cargo.toml",
+        "lockfile:Cargo.lock"
+      ],
+      "allowed_paths": [
+        "foundations/foundation-postgres/Cargo.toml",
+        "Cargo.lock",
+        "foundations/foundation-postgres/src/**"
+      ],
+      "state": "PLANNED",
+      "blocked_reasons": [],
+      "attempts": 0,
+      "completed_at": "",
+      "evidence": [],
+      "size_rationale": "所有模块共享 lib.rs 公共 API、配置/错误类型和 sqlx 连接语义；按文件拆分会导致中间状态无法编译并产生跨 Task 路径冲突。采用 TDD 在单一受控 Task 内按模块纵向完成，范围限定在 src/ 与依赖清单。",
+      "cancellation_reason": "",
+      "primary_owner": "foundations/foundation-postgres",
+      "security_impact": "SI-2",
+      "required_permission": "OP-2",
+      "special_authorization_ref": ""
+    },
+    {
+      "id": "TASK-002",
+      "work_package_id": "WP-002",
+      "title": "Implement isolated PostgreSQL integration and fault test suite",
+      "objective": "Add the approved integration/fault tests under tests/ and validate real PostgreSQL driver behavior.",
+      "scope": {
+        "in_scope": [
+          "tests/pool.rs, transaction.rs, migration.rs, fault.rs and common/mod.rs",
+          "TEST_DATABASE_URL integration execution",
+          "test-tls-disable TLS test mode",
+          "schema/data isolation and cleanup"
+        ],
+        "out_of_scope": [
+          "src changes",
+          "README",
+          "traceability matrix",
+          "CI workflow changes",
+          "production database access"
+        ]
+      },
+      "crates": [
+        "foundation-postgres"
+      ],
+      "depends_on": [
+        "TASK-001"
+      ],
+      "inputs": [
+        "DSN-013",
+        "TEST_DATABASE_URL",
+        "test-tls-disable feature",
+        "CI PostgreSQL service (separate trust-root PR)"
+      ],
+      "outputs": [
+        "tests/**",
+        "integration/fault test evidence"
+      ],
+      "acceptance_criteria": [
+        "integration tests pass against isolated PostgreSQL",
+        "fault tests cover pool exhaustion, connection refusal, TLS failure and close timeout",
+        "no production database or production credentials used"
+      ],
+      "test_ids": [
+        "TC-004",
+        "TC-005",
+        "TC-006",
+        "TC-007",
+        "TC-008",
+        "TC-009",
+        "TC-010",
+        "TC-011",
+        "TC-017",
+        "TC-019",
+        "TC-020",
+        "TC-026",
+        "TC-027",
+        "TC-028",
+        "TC-029",
+        "TC-030"
+      ],
+      "risk": "L3",
+      "size": "L",
+      "exclusive_resources": [
+        "test:foundation-postgres::integration"
+      ],
+      "allowed_paths": [
+        "foundations/foundation-postgres/tests/**"
+      ],
+      "state": "PLANNED",
+      "blocked_reasons": [],
+      "attempts": 0,
+      "completed_at": "",
+      "evidence": [],
+      "size_rationale": "集成/故障测试共享隔离 PostgreSQL 容器、schema 清理和 TLS 测试基础设施；按文件拆分会重复测试基础设施并增加并发冲突。范围限定在 tests/。",
+      "cancellation_reason": "",
+      "primary_owner": "foundations/foundation-postgres (integration tests)",
+      "security_impact": "SI-2",
+      "required_permission": "OP-2",
+      "special_authorization_ref": ""
+    },
+    {
+      "id": "TASK-003",
+      "work_package_id": "WP-003",
+      "title": "Write README and public API compatibility documentation",
+      "objective": "Document the approved config, error, lifecycle, TLS, timeout, migration, sqlx exposure and test contract.",
+      "scope": {
+        "in_scope": [
+          "README configuration/defaults/validation",
+          "error/redaction semantics",
+          "pool/transaction/migration lifecycle",
+          "TLS/timeout/retry behavior",
+          "sqlx re-export compatibility policy",
+          "test and integration-test instructions"
+        ],
+        "out_of_scope": [
+          "source behavior changes",
+          "tests/**",
+          "traceability JSON",
+          "CI workflow",
+          "business SQL/schema"
+        ]
+      },
+      "crates": [
+        "foundation-postgres"
+      ],
+      "depends_on": [
+        "TASK-001"
+      ],
+      "inputs": [
+        "DSN-012",
+        "DSN-005",
+        "DSN-008",
+        "DSN-009",
+        "DSN-010",
+        "final public API"
+      ],
+      "outputs": [
+        "foundations/foundation-postgres/README.md",
+        "compatibility policy"
+      ],
+      "acceptance_criteria": [
+        "README covers every required topic in ARCH-003 section 12",
+        "public API compatibility policy and advanced accessor risks are explicit",
+        "docs review and link checks pass"
+      ],
+      "test_ids": [
+        "TC-014",
+        "TC-033",
+        "TC-034"
+      ],
+      "risk": "L3",
+      "size": "M",
+      "exclusive_resources": [
+        "file:foundations/foundation-postgres/README.md"
+      ],
+      "allowed_paths": [
+        "foundations/foundation-postgres/README.md"
+      ],
+      "state": "PLANNED",
+      "blocked_reasons": [],
+      "attempts": 0,
+      "completed_at": "",
+      "evidence": [],
+      "size_rationale": "",
+      "cancellation_reason": "",
+      "primary_owner": "foundations/foundation-postgres (README)",
+      "security_impact": "SI-2",
+      "required_permission": "OP-2",
+      "special_authorization_ref": ""
+    },
+    {
+      "id": "TASK-004",
+      "work_package_id": "WP-003",
+      "title": "Run final verification and update traceability evidence",
+      "objective": "Execute the full gates, record implementation/test references and EV evidence, and update the Feature traceability matrix.",
+      "scope": {
+        "in_scope": [
+          "run cargo fmt/clippy/test and check_all",
+          "run planning/implementation traceability validation",
+          "record source/test refs and EV evidence",
+          "update only 10-需求交付追踪.json"
+        ],
+        "out_of_scope": [
+          "source implementation",
+          "test implementation",
+          "design/test/README changes",
+          "CI workflow changes",
+          "production access"
+        ]
+      },
+      "crates": [
+        "foundation-postgres"
+      ],
+      "depends_on": [
+        "TASK-002",
+        "TASK-003"
+      ],
+      "inputs": [
+        "TASK-002 test results",
+        "TASK-003 README",
+        "CI PostgreSQL service (separate trust-root PR)",
+        "G3 baseline revision 1"
+      ],
+      "outputs": [
+        "updated docs/features/FEATURE-001-postgres-foundation/10-需求交付追踪.json with implementation_refs/tests/EV"
+      ],
+      "acceptance_criteria": [
+        "traceability --stage implementation passes for DONE tasks",
+        "EV records contain actual commands, timezone-aware timestamps, commit and results",
+        "full check_all result is recorded without claiming unexecuted checks"
+      ],
+      "test_ids": [
+        "TC-025",
+        "TC-031"
+      ],
+      "risk": "L3",
+      "size": "M",
+      "exclusive_resources": [
+        "file:docs/features/FEATURE-001-postgres-foundation/10-需求交付追踪.json"
+      ],
+      "allowed_paths": [
+        "docs/features/FEATURE-001-postgres-foundation/10-需求交付追踪.json"
+      ],
+      "state": "PLANNED",
+      "blocked_reasons": [],
+      "attempts": 0,
+      "completed_at": "",
+      "evidence": [],
+      "size_rationale": "",
+      "cancellation_reason": "",
+      "primary_owner": "FEATURE-001 verification",
+      "security_impact": "SI-2",
+      "required_permission": "OP-2",
+      "special_authorization_ref": ""
+    }
+  ],
+  "execution_waves": [
+    [
+      "TASK-001"
+    ],
+    [
+      "TASK-002",
+      "TASK-003"
+    ],
+    [
+      "TASK-004"
+    ]
+  ],
+  "change_log": []
+}

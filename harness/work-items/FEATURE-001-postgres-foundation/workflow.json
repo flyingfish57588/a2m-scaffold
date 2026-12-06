@@ -2,7 +2,7 @@
   "workflow_id": "FEATURE-DEV-001",
   "task_id": "FEATURE-001-postgres-foundation",
   "feature_name": "Foundation PostgreSQL 通用持久化封装",
-  "current_state": "TASK_PLANNING",
+  "current_state": "TASK_REVIEW",
   "resume_state": "",
   "risk_level": "L3",
   "blocking_issues": [],
