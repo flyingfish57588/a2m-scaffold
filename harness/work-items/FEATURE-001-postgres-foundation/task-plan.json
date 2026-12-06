@@ -150,9 +150,9 @@
         "Cargo.lock",
         "foundations/foundation-postgres/src/**"
       ],
-      "state": "PLANNED",
+      "state": "REVIEW",
       "blocked_reasons": [],
-      "attempts": 0,
+      "attempts": 1,
       "completed_at": "",
       "evidence": [],
       "size_rationale": "所有模块共享 lib.rs 公共 API、配置/错误类型和 sqlx 连接语义；按文件拆分会导致中间状态无法编译并产生跨 Task 路径冲突。采用 TDD 在单一受控 Task 内按模块纵向完成，范围限定在 src/ 与依赖清单。",
