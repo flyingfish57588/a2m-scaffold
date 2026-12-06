@@ -33,6 +33,10 @@ printf '\n== Cargo dependency boundaries ==\n'
 printf '\n== Documentation metadata and links ==\n'
 "$PYTHON_BIN" scripts/docs/check_documentation.py
 
+printf '\n== Design and test package completeness ==\n'
+"$PYTHON_BIN" scripts/docs/test_check_design_package.py
+"$PYTHON_BIN" scripts/docs/check_design_package.py
+
 printf '\n== Unsafe Rust policy (P0) ==\n'
 "$PYTHON_BIN" scripts/security/test_check_unsafe_policy.py
 "$PYTHON_BIN" scripts/security/check_unsafe_policy.py
