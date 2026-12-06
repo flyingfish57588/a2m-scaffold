@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "feature_id": "FEATURE-001-postgres-foundation",
   "plan_version": 1,
-  "status": "approved",
+  "status": "in_progress",
   "approval": {
     "approved_by": "github:flyingfish57588",
     "approved_at": "2026-12-06T12:52:30Z",
@@ -150,11 +150,25 @@
         "Cargo.lock",
         "foundations/foundation-postgres/src/**"
       ],
-      "state": "REVIEW",
+      "state": "DONE",
       "blocked_reasons": [],
       "attempts": 1,
-      "completed_at": "",
-      "evidence": [],
+      "completed_at": "2026-12-06",
+      "evidence": [
+        "EV-001",
+        "EV-002",
+        "EV-003",
+        "EV-012",
+        "EV-013",
+        "EV-015",
+        "EV-016",
+        "EV-018",
+        "EV-021",
+        "EV-022",
+        "EV-023",
+        "EV-024",
+        "EV-032"
+      ],
       "size_rationale": "所有模块共享 lib.rs 公共 API、配置/错误类型和 sqlx 连接语义；按文件拆分会导致中间状态无法编译并产生跨 Task 路径冲突。采用 TDD 在单一受控 Task 内按模块纵向完成，范围限定在 src/ 与依赖清单。",
       "cancellation_reason": "",
       "primary_owner": "foundations/foundation-postgres",
@@ -229,11 +243,28 @@
       "allowed_paths": [
         "foundations/foundation-postgres/tests/**"
       ],
-      "state": "PLANNED",
+      "state": "DONE",
       "blocked_reasons": [],
-      "attempts": 0,
-      "completed_at": "",
-      "evidence": [],
+      "attempts": 1,
+      "completed_at": "2026-12-06",
+      "evidence": [
+        "EV-004",
+        "EV-005",
+        "EV-006",
+        "EV-007",
+        "EV-008",
+        "EV-009",
+        "EV-010",
+        "EV-011",
+        "EV-017",
+        "EV-019",
+        "EV-020",
+        "EV-026",
+        "EV-027",
+        "EV-028",
+        "EV-029",
+        "EV-030"
+      ],
       "size_rationale": "集成/故障测试共享隔离 PostgreSQL 容器、schema 清理和 TLS 测试基础设施；按文件拆分会重复测试基础设施并增加并发冲突。范围限定在 tests/。",
       "cancellation_reason": "",
       "primary_owner": "foundations/foundation-postgres (integration tests)",
@@ -299,11 +330,15 @@
       "allowed_paths": [
         "foundations/foundation-postgres/README.md"
       ],
-      "state": "PLANNED",
+      "state": "DONE",
       "blocked_reasons": [],
-      "attempts": 0,
-      "completed_at": "",
-      "evidence": [],
+      "attempts": 1,
+      "completed_at": "2026-12-06",
+      "evidence": [
+        "EV-014",
+        "EV-033",
+        "EV-034"
+      ],
       "size_rationale": "",
       "cancellation_reason": "",
       "primary_owner": "foundations/foundation-postgres (README)",
@@ -364,11 +399,14 @@
       "allowed_paths": [
         "docs/features/FEATURE-001-postgres-foundation/10-需求交付追踪.json"
       ],
-      "state": "PLANNED",
+      "state": "IN_PROGRESS",
       "blocked_reasons": [],
-      "attempts": 0,
+      "attempts": 1,
       "completed_at": "",
-      "evidence": [],
+      "evidence": [
+        "EV-025",
+        "EV-031"
+      ],
       "size_rationale": "",
       "cancellation_reason": "",
       "primary_owner": "FEATURE-001 verification",

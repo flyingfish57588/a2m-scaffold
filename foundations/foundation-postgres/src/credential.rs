@@ -40,6 +40,7 @@ mod tests {
     use super::DatabasePassword;
 
     // Traceability: TC-021
+    // Traceability: TC-022
     #[test]
     fn debug_redacts_secret() {
         let password = DatabasePassword::new("super-secret-value");

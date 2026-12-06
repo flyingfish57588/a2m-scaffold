@@ -2,7 +2,7 @@
   "workflow_id": "FEATURE-DEV-001",
   "task_id": "FEATURE-001-postgres-foundation",
   "feature_name": "Foundation PostgreSQL 通用持久化封装",
-  "current_state": "IMPLEMENTING",
+  "current_state": "VERIFYING",
   "resume_state": "",
   "risk_level": "L3",
   "blocking_issues": [],
@@ -47,7 +47,7 @@
       "artifact": "harness/work-items/FEATURE-001-postgres-foundation/g4-approval.json"
     }
   },
-  "verification_report": "",
+  "verification_report": "docs/features/FEATURE-001-postgres-foundation/10-需求交付追踪.json",
   "review_report": "",
   "task_plan": "task-plan.json",
   "approved_task_plan_version": 1,
@@ -58,8 +58,8 @@
     "artifact": "docs/features/FEATURE-001-postgres-foundation/04-安全影响评估.md",
     "unresolved": [
       "sqlx 池内部可能保留密码副本；G3 已接受为残余风险",
-      "CI PostgreSQL 测试服务由独立 trust-root PR 提供，G4 前完成",
-      "cargo audit/cargo deny 未安装，G4 前记录未执行或补充工具"
+      "D-001：CI PostgreSQL service 尚未合并，TC-031 EV 状态为 blocked",
+      "D-002：cargo audit/cargo deny 未安装，未执行；不得声称通过"
     ]
   }
 }
