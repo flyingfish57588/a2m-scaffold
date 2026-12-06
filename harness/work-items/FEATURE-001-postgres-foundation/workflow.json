@@ -2,7 +2,7 @@
   "workflow_id": "FEATURE-DEV-001",
   "task_id": "FEATURE-001-postgres-foundation",
   "feature_name": "Foundation PostgreSQL 通用持久化封装",
-  "current_state": "WAIT_G2",
+  "current_state": "DESIGN_PACKAGE",
   "resume_state": "",
   "risk_level": "L3",
   "blocking_issues": [],
@@ -21,10 +21,10 @@
       "artifact": "harness/work-items/FEATURE-001-postgres-foundation/design/02-功能分层与G1提案.md"
     },
     "G2": {
-      "status": "pending",
-      "approved_scope": "",
-      "approved_by": "",
-      "approved_at": "",
+      "status": "approved",
+      "approved_scope": "27 项能力（24 MUST、3 SHOULD）；包含最小迁移执行器、受控 sqlx 暴露、隔离 PostgreSQL 集成测试（CI service 独立 trust-root PR）、调用方注入不透明凭据。",
+      "approved_by": "github:flyingfish57588",
+      "approved_at": "2026-12-06",
       "artifact": "harness/work-items/FEATURE-001-postgres-foundation/design/03-功能能力清单.md"
     },
     "G3": {
