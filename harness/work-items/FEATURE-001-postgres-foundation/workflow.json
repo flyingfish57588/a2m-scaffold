@@ -2,7 +2,7 @@
   "workflow_id": "FEATURE-DEV-001",
   "task_id": "FEATURE-001-postgres-foundation",
   "feature_name": "Foundation PostgreSQL 通用持久化封装",
-  "current_state": "WAIT_G1",
+  "current_state": "CAPABILITY_CATALOG",
   "resume_state": "",
   "risk_level": "L3",
   "blocking_issues": [],
@@ -13,10 +13,10 @@
   ],
   "approval_gates": {
     "G1": {
-      "status": "pending",
-      "approved_scope": "",
-      "approved_by": "",
-      "approved_at": "",
+      "status": "approved",
+      "approved_scope": "仅 Foundation 层；复用 foundation-postgres；不新增 crate；不依赖项目 crate；Host 集成不在本 Feature。",
+      "approved_by": "github:flyingfish57588",
+      "approved_at": "2026-12-06",
       "artifact": "harness/work-items/FEATURE-001-postgres-foundation/design/02-功能分层与G1提案.md"
     },
     "G2": {

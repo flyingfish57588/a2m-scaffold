@@ -3,7 +3,7 @@
 - Task ID：`FEATURE-001-postgres-foundation`
 - Feature ID：`FEATURE-001-postgres-foundation`
 - 风险等级：L3
-- 当前状态：`WAIT_G1`
+- 当前状态：`CAPABILITY_CATALOG`
 - 安全影响：`SI-2`
 - 工作流状态文件：`workflow.json`
 - 任务计划文件：G3 通过后创建 `task-plan.json`
@@ -17,16 +17,17 @@
 
 ## 2. 当前阶段摘要
 
-- 当前阶段：`WAIT_G1`
-- 当前阶段退出条件：用户批准四层职责与 Crate 划分。
-- 当前阶段产物：`design/00-安全影响初筛.md`、`design/01-需求与范围.md`、`design/02-功能分层与G1提案.md`。
+- 当前阶段：`CAPABILITY_CATALOG`
+- 当前阶段退出条件：用户批准 G2 功能能力清单及范围。
+- 当前阶段产物：`design/02-功能分层与G1提案.md`（G1 已批准）；下一步 `design/03-功能能力清单.md`。
+- G1 批准：2026-12-06，`github:flyingfish57588`。
 - 已核实事实：`foundation-postgres` 为占位实现；Workspace 已声明 sqlx 0.9.1 及所需 feature；ARCH-003 要求 Foundation 只依赖 Kernel（可选）和第三方库；CI Workflow 属于信任根。
 
 ## 3. 审批关口
 
 | 关口 | 范围 | 状态 | 正式产物 |
 |---|---|---|---|
-| G1 | 四层职责及 Crate 划分 | 待批准 | `design/02-功能分层与G1提案.md` |
+| G1 | 四层职责及 Crate 划分 | 已批准（2026-12-06） | `design/02-功能分层与G1提案.md` |
 | G2 | 功能能力清单及范围 | 未到达 |  |
 | G3 | 设计规范、测试规范及追踪基线 | 未到达 |  |
 | G4 | 编码实施授权 | 未到达 |  |
@@ -35,7 +36,6 @@
 
 | ID | 事项 | 推荐方案 | 影响 | 是否阻塞 | 状态 |
 |---|---|---|---|---|---|
-| G1-01 | 批准四层职责、复用 `foundation-postgres`、不新增 crate、不依赖项目 crate、Host 集成不在本 Feature | 按 `02-功能分层与G1提案.md` 批准 | 决定 G2/G3 边界 | 是 | 待用户确认 |
 | Q-001 | 凭据类型封装 | 本地不透明类型 + `zeroize` | 公开 API/安全 | G3 | 待设计 |
 | Q-003 | CI PostgreSQL service | 独立 trust-root PR 添加隔离服务 | 测试/CI | G3/G4 | 待排期 |
 
@@ -62,4 +62,4 @@
 
 ## 7. 恢复说明
 
-继续工作时先读取 `workflow.json`、本文件和 `design/` 下三份文档；G1 批准前不得进入 G2，不得修改功能源码、测试源码或 Cargo manifest。
+继续工作时先读取 `workflow.json`、本文件和 `design/` 下的文档；G1 已批准，G2 批准前不得进入 G3，不得修改功能源码、测试源码或 Cargo manifest。
