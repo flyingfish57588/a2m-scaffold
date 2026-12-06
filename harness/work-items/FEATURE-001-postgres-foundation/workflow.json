@@ -2,7 +2,7 @@
   "workflow_id": "FEATURE-DEV-001",
   "task_id": "FEATURE-001-postgres-foundation",
   "feature_name": "Foundation PostgreSQL 通用持久化封装",
-  "current_state": "WAIT_G4",
+  "current_state": "IMPLEMENTING",
   "resume_state": "",
   "risk_level": "L3",
   "blocking_issues": [],
@@ -40,18 +40,18 @@
       "artifact": "docs/features/FEATURE-001-postgres-foundation/07-设计审查与G3批准.md"
     },
     "G4": {
-      "status": "pending",
-      "approved_scope": "",
-      "approved_by": "",
-      "approved_at": "",
+      "status": "approved",
+      "approved_scope": "Implement FEATURE-001-postgres-foundation TASK-001..TASK-004 within the signed allowed_paths; source, tests, README and traceability evidence only.",
+      "approved_by": "github:flyingfish57588",
+      "approved_at": "2026-12-06T12:52:30Z",
       "artifact": "harness/work-items/FEATURE-001-postgres-foundation/g4-approval.json"
     }
   },
   "verification_report": "",
   "review_report": "",
   "task_plan": "task-plan.json",
-  "approved_task_plan_version": null,
-  "approved_traceability_revision": null,
+  "approved_task_plan_version": 1,
+  "approved_traceability_revision": 1,
   "security_impact_level": "SI-2",
   "security_assessment": {
     "status": "approved",
