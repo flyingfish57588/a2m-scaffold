@@ -2,7 +2,7 @@
   "workflow_id": "FEATURE-DEV-001",
   "task_id": "FEATURE-001-postgres-foundation",
   "feature_name": "Foundation PostgreSQL 通用持久化封装",
-  "current_state": "TASK_REVIEW",
+  "current_state": "WAIT_G4",
   "resume_state": "",
   "risk_level": "L3",
   "blocking_issues": [],
@@ -40,7 +40,7 @@
       "artifact": "docs/features/FEATURE-001-postgres-foundation/07-设计审查与G3批准.md"
     },
     "G4": {
-      "status": "not_reached",
+      "status": "pending",
       "approved_scope": "",
       "approved_by": "",
       "approved_at": "",
