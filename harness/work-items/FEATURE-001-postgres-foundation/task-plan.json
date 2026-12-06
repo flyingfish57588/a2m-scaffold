@@ -6,8 +6,8 @@
   "approval": {
     "approved_by": "",
     "approved_at": "",
-    "approved_scope": "",
-    "approval_artifact": "",
+    "approved_scope": "Implement FEATURE-001-postgres-foundation TASK-001..TASK-004 within the signed allowed_paths; source, tests, README and traceability evidence only.",
+    "approval_artifact": "harness/work-items/FEATURE-001-postgres-foundation/g4-approval.json",
     "approved_traceability_revision": null
   },
   "work_packages": [
