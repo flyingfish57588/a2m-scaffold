@@ -399,10 +399,10 @@
       "allowed_paths": [
         "docs/features/FEATURE-001-postgres-foundation/10-需求交付追踪.json"
       ],
-      "state": "IN_PROGRESS",
+      "state": "DONE",
       "blocked_reasons": [],
-      "attempts": 1,
-      "completed_at": "",
+      "attempts": 2,
+      "completed_at": "2026-12-06",
       "evidence": [
         "EV-025",
         "EV-031"

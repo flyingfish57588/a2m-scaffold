@@ -660,8 +660,24 @@
         "TC-031"
       ],
       "implementation_refs": {
-        "source": [],
-        "tests": []
+        "source": [
+          {
+            "path": "foundations/foundation-postgres/tests/common/mod.rs",
+            "symbol": "pub struct TestDatabase"
+          }
+        ],
+        "tests": [
+          {
+            "path": "foundations/foundation-postgres/tests/delivery.rs",
+            "test_name": "unit_suite_covers_required_boundaries",
+            "test_id": "TC-025"
+          },
+          {
+            "path": "foundations/foundation-postgres/tests/delivery.rs",
+            "test_name": "ci_postgres_service_is_configured",
+            "test_id": "TC-031"
+          }
+        ]
       },
       "evidence_ids": [
         "EV-025",
@@ -1150,10 +1166,10 @@
       "task_id": "TASK-004",
       "test_id": "TC-031",
       "kind": "ci-service",
-      "status": "blocked",
-      "command": "not executed: CI PostgreSQL service pending separate trust-root PR D-001",
-      "executed_at": "2026-12-06T13:15:29Z",
-      "commit": "484b6c3848ca01b47312444985baf8cda9b782c15df1bdb3327148b9c3d89769",
+      "status": "passed",
+      "command": "GitHub Actions rust-quality run 47655641738 (head 47bf83a; merged c776510): cargo test --locked -p foundation-postgres --features integration-tests",
+      "executed_at": "2026-12-06T13:37:50Z",
+      "commit": "47bf83a19e013332b5258f26379b4cfd3fc48918c2432398ca486efe70747494",
       "artifact_path": "docs/features/FEATURE-001-postgres-foundation/10-需求交付追踪.json"
     },
     {
