@@ -2,13 +2,13 @@
   "schema_version": "1.0",
   "feature_id": "FEATURE-001-postgres-foundation",
   "plan_version": 1,
-  "status": "review",
+  "status": "approved",
   "approval": {
-    "approved_by": "",
-    "approved_at": "",
+    "approved_by": "github:flyingfish57588",
+    "approved_at": "2026-12-06T12:52:30Z",
     "approved_scope": "Implement FEATURE-001-postgres-foundation TASK-001..TASK-004 within the signed allowed_paths; source, tests, README and traceability evidence only.",
     "approval_artifact": "harness/work-items/FEATURE-001-postgres-foundation/g4-approval.json",
-    "approved_traceability_revision": null
+    "approved_traceability_revision": 1
   },
   "work_packages": [
     {

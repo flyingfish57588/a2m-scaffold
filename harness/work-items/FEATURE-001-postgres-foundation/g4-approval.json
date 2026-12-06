@@ -1,0 +1,31 @@
+{
+  "schema_version": "1.0",
+  "approval_id": "G4-FEATURE-001-postgres-foundation-1",
+  "feature_id": "FEATURE-001-postgres-foundation",
+  "task_plan_path": "harness/work-items/FEATURE-001-postgres-foundation/task-plan.json",
+  "plan_version": 1,
+  "task_plan_sha256": "aa8b8d867d1115585305c8c5bd8ff4f1f4ade0ea44b6b06ff03efabfea44c054",
+  "traceability_path": "docs/features/FEATURE-001-postgres-foundation/10-需求交付追踪.json",
+  "traceability_revision": 1,
+  "traceability_scope_sha256": "3e12296356f72c60e7be9e79006064df547cf09b3a59838a14262bd8fc0e9dc4",
+  "authorized_task_ids": [
+    "TASK-001",
+    "TASK-002",
+    "TASK-003",
+    "TASK-004"
+  ],
+  "allowed_paths": [
+    "Cargo.lock",
+    "docs/features/FEATURE-001-postgres-foundation/10-需求交付追踪.json",
+    "foundations/foundation-postgres/Cargo.toml",
+    "foundations/foundation-postgres/README.md",
+    "foundations/foundation-postgres/src/**",
+    "foundations/foundation-postgres/tests/**"
+  ],
+  "approved_scope": "Implement FEATURE-001-postgres-foundation TASK-001..TASK-004 within the signed allowed_paths; source, tests, README and traceability evidence only.",
+  "approved_by": "github:flyingfish57588",
+  "approved_by_fingerprint": "0E24DEC2DFC883BEB030137636DF8B5B8A2826F4",
+  "approved_at": "2026-12-06T12:52:30Z",
+  "expires_at": "2026-12-13T12:52:30Z",
+  "status": "approved"
+}
