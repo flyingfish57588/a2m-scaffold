@@ -2,15 +2,20 @@
   "workflow_id": "FEATURE-DEV-001",
   "task_id": "FEATURE-001-postgres-foundation",
   "feature_name": "Foundation PostgreSQL 通用持久化封装",
-  "current_state": "DESIGN_PACKAGE",
+  "current_state": "TASK_PLANNING",
   "resume_state": "",
   "risk_level": "L3",
   "blocking_issues": [],
   "canonical_documents": [
-    "harness/work-items/FEATURE-001-postgres-foundation/design/00-安全影响初筛.md",
-    "harness/work-items/FEATURE-001-postgres-foundation/design/01-需求与范围.md",
-    "harness/work-items/FEATURE-001-postgres-foundation/design/02-功能分层与G1提案.md",
-    "harness/work-items/FEATURE-001-postgres-foundation/design/03-功能能力清单.md"
+    "docs/features/FEATURE-001-postgres-foundation/README.md",
+    "docs/features/FEATURE-001-postgres-foundation/01-需求规格与验收.md",
+    "docs/features/FEATURE-001-postgres-foundation/02-功能分层与Crate划分.md",
+    "docs/features/FEATURE-001-postgres-foundation/03-功能能力清单.md",
+    "docs/features/FEATURE-001-postgres-foundation/04-安全影响评估.md",
+    "docs/features/FEATURE-001-postgres-foundation/05-技术设计.md",
+    "docs/features/FEATURE-001-postgres-foundation/06-测试规范.md",
+    "docs/features/FEATURE-001-postgres-foundation/07-设计审查与G3批准.md",
+    "docs/features/FEATURE-001-postgres-foundation/10-需求交付追踪.json"
   ],
   "approval_gates": {
     "G1": {
@@ -18,21 +23,21 @@
       "approved_scope": "仅 Foundation 层；复用 foundation-postgres；不新增 crate；不依赖项目 crate；Host 集成不在本 Feature。",
       "approved_by": "github:flyingfish57588",
       "approved_at": "2026-12-06",
-      "artifact": "harness/work-items/FEATURE-001-postgres-foundation/design/02-功能分层与G1提案.md"
+      "artifact": "docs/features/FEATURE-001-postgres-foundation/02-功能分层与Crate划分.md"
     },
     "G2": {
       "status": "approved",
       "approved_scope": "27 项能力（24 MUST、3 SHOULD）；包含最小迁移执行器、受控 sqlx 暴露、隔离 PostgreSQL 集成测试（CI service 独立 trust-root PR）、调用方注入不透明凭据。",
       "approved_by": "github:flyingfish57588",
       "approved_at": "2026-12-06",
-      "artifact": "harness/work-items/FEATURE-001-postgres-foundation/design/03-功能能力清单.md"
+      "artifact": "docs/features/FEATURE-001-postgres-foundation/03-功能能力清单.md"
     },
     "G3": {
-      "status": "not_reached",
-      "approved_scope": "",
-      "approved_by": "",
-      "approved_at": "",
-      "artifact": ""
+      "status": "approved",
+      "approved_scope": "G3 设计/测试/安全/追踪基线（baseline_revision=1）及 G2 追踪映射修正（AC-012/REQ-002、CAP-021/AC-012）。",
+      "approved_by": "github:flyingfish57588",
+      "approved_at": "2026-12-06",
+      "artifact": "docs/features/FEATURE-001-postgres-foundation/07-设计审查与G3批准.md"
     },
     "G4": {
       "status": "not_reached",
@@ -49,13 +54,12 @@
   "approved_traceability_revision": null,
   "security_impact_level": "SI-2",
   "security_assessment": {
-    "status": "screened",
-    "artifact": "harness/work-items/FEATURE-001-postgres-foundation/design/00-安全影响初筛.md",
+    "status": "approved",
+    "artifact": "docs/features/FEATURE-001-postgres-foundation/04-安全影响评估.md",
     "unresolved": [
-      "凭据类型的最终封装方式待 G3 设计确认",
-      "CI PostgreSQL 测试服务由独立 trust-root PR 提供，待排期",
-      "测试环境 TLS 关闭机制待 G3 设计确认",
-      "迁移执行 API 的具体形态待 G3 设计确认"
+      "sqlx 池内部可能保留密码副本；G3 已接受为残余风险",
+      "CI PostgreSQL 测试服务由独立 trust-root PR 提供，G4 前完成",
+      "cargo audit/cargo deny 未安装，G4 前记录未执行或补充工具"
     ]
   }
 }
