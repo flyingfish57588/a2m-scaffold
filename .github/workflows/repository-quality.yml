@@ -1,0 +1,156 @@
+name: Repository CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      base_sha:
+        description: "Optional explicit base commit SHA; otherwise merge-base with the default branch is used"
+        required: false
+        type: string
+
+# Read-only by default. No deployment, publishing, or repository writes run in CI.
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  detect-change-class:
+    name: Detect Git change classes
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    outputs:
+      base_sha: ${{ steps.classify.outputs.base_sha }}
+      trust_root_changed: ${{ steps.classify.outputs.trust_root_changed }}
+    steps:
+      - name: Checkout full history (immutable action pin)
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # actions/checkout v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+
+      - name: Resolve a safe diff base and classify changed paths
+        id: classify
+        shell: bash
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          EVENT_BEFORE: ${{ github.event.before }}
+          PR_BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          DISPATCH_BASE_SHA: ${{ inputs.base_sha }}
+          DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
+          HEAD_SHA: ${{ github.sha }}
+        run: |
+          set -euo pipefail
+          if [[ "$EVENT_NAME" == "pull_request" && -n "$PR_BASE_SHA" ]]; then
+            BASE_REF="$PR_BASE_SHA"
+          elif [[ -n "$DISPATCH_BASE_SHA" ]]; then
+            BASE_REF="$DISPATCH_BASE_SHA"
+          elif [[ -n "$EVENT_BEFORE" && ! "$EVENT_BEFORE" =~ ^0+$ ]]; then
+            BASE_REF="$EVENT_BEFORE"
+          else
+            if [[ -z "$DEFAULT_BRANCH" ]]; then
+              echo "[ERROR] Cannot determine the repository default branch for a first push/manual run." >&2
+              exit 1
+            fi
+            git fetch origin "refs/heads/${DEFAULT_BRANCH}:refs/remotes/origin/${DEFAULT_BRANCH}"
+            BASE_REF="$(git merge-base "refs/remotes/origin/${DEFAULT_BRANCH}" "$HEAD_SHA")"
+          fi
+
+          if [[ -z "$BASE_REF" ]] || ! git cat-file -e "${BASE_REF}^{commit}"; then
+            echo "[ERROR] Cannot resolve a valid base commit. Supply workflow_dispatch base_sha or repair branch history." >&2
+            exit 1
+          fi
+
+          TRUSTED_CLASSIFIER="$RUNNER_TEMP/classify_changes_from_base.py"
+          git show "${BASE_REF}:scripts/authorization/classify_changes.py" > "$TRUSTED_CLASSIFIER"
+          python3 "$TRUSTED_CLASSIFIER" --root "$GITHUB_WORKSPACE" --base-ref "$BASE_REF" --head-ref "$HEAD_SHA" --github-output "$GITHUB_OUTPUT"
+
+  repository-policy:
+    name: Repository policy, architecture and security checks
+    needs: detect-change-class
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    # Trust-root changes pause for external security-owner approval. Normal CI uses an unprotected environment.
+    environment:
+      name: ${{ needs.detect-change-class.outputs.trust_root_changed == 'true' && 'trust-root-maintenance' || 'ci-readonly' }}
+    steps:
+      - name: Checkout source (immutable action pin)
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # actions/checkout v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+
+      - name: Validate trust-root maintenance (environment approval required)
+        if: needs.detect-change-class.outputs.trust_root_changed == 'true'
+        env:
+          BASE_REF: ${{ needs.detect-change-class.outputs.base_sha }}
+          HEAD_REF: ${{ github.sha }}
+        run: |
+          set -euo pipefail
+          TRUSTED_VALIDATOR="$RUNNER_TEMP/validate_trust_root_changes_from_base.py"
+          git show "${BASE_REF}:scripts/authorization/validate_trust_root_changes.py" > "$TRUSTED_VALIDATOR"
+          python3 "$TRUSTED_VALIDATOR" --root "$GITHUB_WORKSPACE" --base-ref "$BASE_REF" --head-ref "$HEAD_REF"
+
+      - name: Validate signed G4 changed-path authorization
+        if: needs.detect-change-class.outputs.trust_root_changed != 'true'
+        env:
+          BASE_REF: ${{ needs.detect-change-class.outputs.base_sha }}
+          HEAD_REF: ${{ github.sha }}
+        run: |
+          set -euo pipefail
+          TRUSTED_VALIDATOR="$RUNNER_TEMP/validate_g4_changes_from_base.py"
+          git show "${BASE_REF}:scripts/authorization/validate_g4_changes.py" > "$TRUSTED_VALIDATOR"
+          python3 "$TRUSTED_VALIDATOR" --root "$GITHUB_WORKSPACE" --base-ref "$BASE_REF" --head-ref "$HEAD_REF"
+
+      - name: Run repository-level quality gates
+        run: SKIP_RUST_CHECKS=1 bash scripts/quality/check_all.sh
+
+  rust-quality:
+    name: Rust formatting, Clippy and workspace tests
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - name: Checkout source (immutable action pin)
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # actions/checkout v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 1
+
+      - name: Install repository-pinned Rust toolchain
+        shell: bash
+        run: |
+          set -euo pipefail
+          TOOLCHAIN="$(sed -n 's/^channel = "\([^"]*\)"/\1/p' rust-toolchain.toml)"
+          if [[ -z "$TOOLCHAIN" ]]; then
+            echo "[ERROR] rust-toolchain.toml does not declare channel" >&2
+            exit 1
+          fi
+          rustup toolchain install "$TOOLCHAIN" --profile minimal --component rustfmt --component clippy
+          echo "Using Rust toolchain: $TOOLCHAIN"
+          rustc "+$TOOLCHAIN" --version
+          cargo "+$TOOLCHAIN" --version
+
+      - name: Check formatting
+        run: |
+          TOOLCHAIN="$(sed -n 's/^channel = "\([^"]*\)"/\1/p' rust-toolchain.toml)"
+          cargo "+$TOOLCHAIN" fmt --all -- --check
+
+      - name: Clippy correctness and style gate (P0)
+        run: |
+          TOOLCHAIN="$(sed -n 's/^channel = "\([^"]*\)"/\1/p' rust-toolchain.toml)"
+          cargo "+$TOOLCHAIN" clippy --locked --workspace --all-targets -- -D warnings -A clippy::too_many_lines
+
+      - name: Clippy function-size advisory (P1)
+        continue-on-error: true
+        run: |
+          TOOLCHAIN="$(sed -n 's/^channel = "\([^"]*\)"/\1/p' rust-toolchain.toml)"
+          cargo "+$TOOLCHAIN" clippy --locked --workspace --all-targets -- -A warnings -W clippy::too_many_lines
+
+      - name: Run workspace tests
+        run: |
+          TOOLCHAIN="$(sed -n 's/^channel = "\([^"]*\)"/\1/p' rust-toolchain.toml)"
+          cargo "+$TOOLCHAIN" test --locked --workspace

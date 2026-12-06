@@ -1,0 +1,23 @@
+/target
+
+# Python helper scripts
+__pycache__/
+*.py[cod]
+
+# Local environment and secrets
+.env
+.env.*
+!.env.example
+
+# Private keys, credential stores and local secret files; keep only placeholder examples in the repository
+*.pem
+*.p12
+*.pfx
+*.p7b
+*.p7c
+*.jks
+*.keystore
+id_rsa
+id_ed25519
+id_ecdsa
+id_dsa

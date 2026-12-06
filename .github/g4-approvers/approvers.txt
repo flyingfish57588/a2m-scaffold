@@ -1,0 +1,4 @@
+# Add only independently verified human approvers through a separately reviewed change.
+# Format: FULL_OPENPGP_FINGERPRINT|CANONICAL_APPROVER_ID
+# Example only (never copy): 0123456789ABCDEF0123456789ABCDEF01234567|github:project-owner
+# Empty by default: protected implementation changes fail closed until configured.

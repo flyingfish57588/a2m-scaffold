@@ -1,0 +1,51 @@
+{
+  "workflow_id": "FEATURE-DEV-001",
+  "task_id": "FEATURE-<稳定编号>",
+  "feature_name": "<功能名称>",
+  "current_state": "DISCOVERY",
+  "resume_state": "",
+  "risk_level": "L2",
+  "blocking_issues": [],
+  "canonical_documents": [],
+  "approval_gates": {
+    "G1": {
+      "status": "not_reached",
+      "approved_scope": "",
+      "approved_by": "",
+      "approved_at": "",
+      "artifact": ""
+    },
+    "G2": {
+      "status": "not_reached",
+      "approved_scope": "",
+      "approved_by": "",
+      "approved_at": "",
+      "artifact": ""
+    },
+    "G3": {
+      "status": "not_reached",
+      "approved_scope": "",
+      "approved_by": "",
+      "approved_at": "",
+      "artifact": ""
+    },
+    "G4": {
+      "status": "not_reached",
+      "approved_scope": "",
+      "approved_by": "",
+      "approved_at": "",
+      "artifact": "harness/work-items/<feature-id>/g4-approval.json"
+    }
+  },
+  "verification_report": "",
+  "review_report": "",
+  "task_plan": "task-plan.json",
+  "approved_task_plan_version": null,
+  "approved_traceability_revision": null,
+  "security_impact_level": "TBD",
+  "security_assessment": {
+    "status": "not_started",
+    "artifact": "",
+    "unresolved": []
+  }
+}

@@ -1,0 +1,151 @@
+[workspace]
+resolver = "3"
+members = [
+    "apps/bff-gateway", 
+    "apps/server", 
+    "apps/worker", "crates/bc-identity", 
+    "crates/bc-notification", 
+    "foundations/foundation-auth",
+    "foundations/foundation-http-client",
+    "foundations/foundation-http-server",
+    "foundations/foundation-postgres", 
+    "foundations/foundation-redis", 
+    "foundations/foundation-secrets", 
+    "platforms/platform-audit",
+    "platforms/platform-contract", 
+    "platforms/platform-events",
+    "platforms/platform-kernel",
+    "platforms/platform-observability"
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.94"
+publish = false
+
+[workspace.dependencies]
+# --- 第三方依赖版本唯一来源；能力归属与准入规则见 docs/architecture/ ---
+async-trait = "0.1.92"
+chrono = { version = "0.4.45", features = ["serde"] }
+hex = "0.4.3"
+httpdate = "1.0.3"
+base64 = "0.23.1"
+serde = { version = "1.0.229", features = ["derive"] }
+serde_json = "1.0.154"
+quick-xml = "0.42.0"
+toml = "1.2.3"
+thiserror = "2.0.21"
+uuid = { version = "1.29.3", features = ["v4", "v7", "serde"] }
+
+sqlx = { version = "0.9.1", default-features = false, features = ["runtime-tokio", "tls-rustls", "postgres", "uuid", "chrono", "json", "migrate", "macros"] }
+redis = { version = "1.8.3", default-features = false, features = [
+    "aio",
+    "cluster-async",
+    "connection-manager",
+    "script",
+    "sentinel",
+    "streams",
+    "tokio-comp",
+    "tokio-rustls-comp",
+    "tls-rustls-webpki-roots",
+] }
+opendal = { version = "0.59.5", default-features = false, features = [
+    "services-s3",
+    "http-transport-reqwest-rustls-no-provider",
+    "executors-tokio",
+    "layers-concurrent-limit",
+    "layers-retry",
+] }
+opendal-http-transport-reqwest = { version = "0.59.5", default-features = false, features = ["rustls-no-provider"] }
+rustls = { version = "0.23.46", default-features = false, features = ["ring", "std"] }
+utoipa = { version = "6.0.0", features = ["uuid", "chrono"] }
+
+argon2 = { version = "0.6.0", features = ["zeroize"] }
+jsonwebtoken = { version = "12.0.0", default-features = false, features = ["rust_crypto"] }
+ed25519-dalek = "3.0.0"
+hmac = "0.13.0"
+ring = "0.17.14"
+sha1 = "0.11.0"
+sha2 = "0.11.2"
+subtle = "2.6.1"
+zeroize = "1.9.2"
+zstd = "0.14.5"
+futures = "0.3.34"
+http-body-util = "0.1.5"
+proptest = "1.12.0"
+aes-gcm = "0.11.1"
+rand = "0.10.4"
+url = "2.5.9"
+bytes = "1.12.2"
+figment = "0.10.19"
+flate2 = "1.1.11"
+
+# 仅 `apps/server all` supervisor 使用：安全 Unix 信号封装（无 unsafe）。
+rustix = { version = "1.1.6", default-features = false, features = ["std", "process"] }
+
+axum = "0.8.9"
+h2 = "0.4.19"
+http = "1.5.0"
+hyper = "1.13.0"
+hyper-util = "0.1.21"
+reqwest = { version = "0.13.5", default-features = false, features = ["rustls-no-provider"] }
+tokio = { version = "1.54.1", features = ["macros", "rt-multi-thread", "sync", "time", "signal", "net"] }
+tokio-rustls = { version = "0.26.6", default-features = false, features = ["logging", "ring", "tls12"] }
+rustls-pemfile = "2.2.0"
+tokio-tungstenite = { version = "0.29.0", default-features = false, features = ["connect", "handshake"] }
+async-compression = { version = "0.4.54", default-features = false, features = ["futures-io", "gzip", "zlib", "brotli", "zstd"] }
+tokio-util = { version = "0.7.20", features = ["rt"] }
+tower = { version = "0.5.3", features = ["util"] }
+tower-http = { version = "0.7.1", features = ["trace", "cors", "compression-full", "propagate-header"] }
+
+tracing = "0.1.44"
+# 不默认启用 JSON 输出特性；具体日志序列化格式由宿主配置并显式启用。
+tracing-subscriber = { version = "0.3.23", features = ["env-filter"] }
+tracing-log = "0.2.0"
+log = "0.4.35"
+opentelemetry = { version = "0.33.1", default-features = false, features = ["trace"] }
+opentelemetry_sdk = { version = "0.33.1", default-features = false, features = ["trace"] }
+opentelemetry-otlp = { version = "0.33.1", default-features = false, features = [
+    "http-proto",
+    "reqwest-blocking-client",
+    "trace",
+    "metrics",
+    "internal-logs",
+] }
+opentelemetry-proto = { version = "0.33.1", default-features = false }
+opentelemetry-http = { version = "0.33.1", default-features = false }
+prost = "0.14.6"
+tracing-opentelemetry = { version = "0.34.0", default-features = false }
+
+# 静态分析门禁依赖
+cargo_metadata = "0.23.1"
+syn = { version = "3.0.10", features = ["full", "visit", "extra-traits"] }
+walkdir = "2.5.1"
+anyhow = "1.0.105"
+
+[workspace.lints.rust]
+unsafe_code = "forbid"
+unused_must_use = "deny"
+missing_debug_implementations = "warn"
+
+[workspace.lints.clippy]
+# 金融确定性红线：全局禁止原生浮点算术
+float_arithmetic = "deny"
+# 生产运行时防 Panic 红线
+unwrap_used = "deny"
+expect_used = "deny"
+panic = "deny"
+todo = "deny"
+unimplemented = "deny"
+dbg_macro = "deny"
+
+[workspace.lints.cargo]
+unused_dependencies = "allow"
+unused_workspace_dependencies = "allow"
+
+[profile.dev]
+opt-level = 0
+
+[profile.dev.package."*"]
+opt-level = 2

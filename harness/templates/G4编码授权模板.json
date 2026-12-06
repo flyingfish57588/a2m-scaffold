@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0",
+  "approval_id": "G4-<FEATURE-ID>-<PLAN-VERSION>",
+  "feature_id": "FEATURE-<稳定编号>",
+  "task_plan_path": "harness/work-items/<feature-id>/task-plan.json",
+  "plan_version": 1,
+  "task_plan_sha256": "<由脚本生成的 SHA-256>",
+  "traceability_path": "docs/features/<feature-id>-<slug>/10-需求交付追踪.json",
+  "traceability_revision": 1,
+  "traceability_scope_sha256": "<由脚本生成的 SHA-256>",
+  "authorized_task_ids": ["TASK-001"],
+  "allowed_paths": ["crates/<crate-name>/src/**", "crates/<crate-name>/tests/**"],
+  "approved_scope": "<精确描述已批准的 Task、Crate 和代码范围>",
+  "approved_by": "<与受信任指纹映射一致的规范人工身份>",
+  "approved_by_fingerprint": "<完整 OpenPGP 指纹>",
+  "approved_at": "<RFC3339 含时区>",
+  "expires_at": "<RFC3339 含时区>",
+  "status": "pending"
+}

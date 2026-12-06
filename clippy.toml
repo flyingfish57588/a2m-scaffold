@@ -1,0 +1,2 @@
+# P1 maintainability signal: functions over this threshold require review/refactoring.
+too-many-lines-threshold = 100

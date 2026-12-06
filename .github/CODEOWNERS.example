@@ -1,0 +1,27 @@
+# TEMPLATE ONLY — replace these examples with real GitHub users/teams,
+# then rename this file to .github/CODEOWNERS.
+# Do not leave placeholder owners in the active CODEOWNERS file.
+#
+# Recommended protected ownership areas:
+# /.github/workflows/                 @ORG/REPOSITORY-MAINTAINERS
+# /.github/g4-approvers/              @ORG/SECURITY-OWNERS
+# /.github/CODEOWNERS                 @ORG/REPOSITORY-ADMINS
+# /.github/rulesets/                   @ORG/SECURITY-OWNERS
+# /AGENTS.md                          @ORG/ARCHITECTURE-OWNERS
+# /scripts/authorization/             @ORG/SECURITY-OWNERS
+# /scripts/ci/                        @ORG/REPOSITORY-MAINTAINERS
+# /scripts/traceability/              @ORG/ARCHITECTURE-OWNERS
+# /scripts/architecture/              @ORG/ARCHITECTURE-OWNERS
+# /scripts/code/                      @ORG/ARCHITECTURE-OWNERS
+# /scripts/context/                   @ORG/ARCHITECTURE-OWNERS
+# /scripts/docs/                      @ORG/ARCHITECTURE-OWNERS
+# /scripts/lib/                       @ORG/REPOSITORY-MAINTAINERS
+# /scripts/project-map/               @ORG/ARCHITECTURE-OWNERS
+# /scripts/quality/                   @ORG/REPOSITORY-MAINTAINERS
+# /scripts/security/                  @ORG/SECURITY-OWNERS
+# /scripts/workflow/                  @ORG/ARCHITECTURE-OWNERS
+# /harness/templates/                 @ORG/ARCHITECTURE-OWNERS
+# /docs/architecture/                 @ORG/ARCHITECTURE-OWNERS
+# /docs/engineering/                  @ORG/REPOSITORY-MAINTAINERS
+# /docs/process/                      @ORG/ARCHITECTURE-OWNERS
+# /docs/security/                     @ORG/SECURITY-OWNERS

@@ -1,0 +1,38 @@
+{
+  "schema_version": "1.0",
+  "feature_id": "FEATURE-<稳定编号>",
+  "stage": "design",
+  "sources": {
+    "requirements": "docs/features/<feature-id>-<slug>/01-需求规格与验收.md",
+    "capabilities": "docs/features/<feature-id>-<slug>/03-功能能力清单.md",
+    "design": [
+      "docs/features/<feature-id>-<slug>/04-领域设计.md",
+      "docs/features/<feature-id>-<slug>/05-架构与Crate设计.md"
+    ],
+    "tests": "docs/features/<feature-id>-<slug>/08-测试规范.md",
+    "task_plan": null
+  },
+  "links": [
+    {
+      "trace_id": "TRACE-001",
+      "requirement_id": "REQ-001",
+      "acceptance_criteria_id": "AC-001",
+      "capability_ids": [
+        "CAP-001"
+      ],
+      "design_ids": [
+        "DSN-001"
+      ],
+      "task_ids": [],
+      "test_ids": [
+        "TC-001"
+      ],
+      "implementation_refs": {
+        "source": [],
+        "tests": []
+      },
+      "evidence_ids": []
+    }
+  ],
+  "evidence": []
+}

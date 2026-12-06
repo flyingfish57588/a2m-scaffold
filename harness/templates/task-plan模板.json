@@ -1,0 +1,83 @@
+{
+  "schema_version": "1.0",
+  "feature_id": "FEATURE-<稳定编号>",
+  "plan_version": 1,
+  "status": "draft",
+  "approval": {
+    "approved_by": "",
+    "approved_at": "",
+    "approved_scope": "",
+    "approval_artifact": "",
+    "approved_traceability_revision": null
+  },
+  "work_packages": [
+    {
+      "id": "WP-001",
+      "title": "<工作包名称>",
+      "objective": "<可验收的工作包目标>",
+      "deliverables": [
+        "<预期交付物>"
+      ],
+      "exit_criteria": [
+        "<工作包退出条件>"
+      ],
+      "task_ids": [
+        "TASK-001"
+      ]
+    }
+  ],
+  "tasks": [
+    {
+      "id": "TASK-001",
+      "work_package_id": "WP-001",
+      "title": "<任务名称>",
+      "objective": "<单一可验收目标>",
+      "scope": {
+        "in_scope": [
+          "<本任务范围>"
+        ],
+        "out_of_scope": [
+          "<明确不做的内容>"
+        ]
+      },
+      "crates": [
+        "<实际 crate/package 或明确文档范围>"
+      ],
+      "depends_on": [],
+      "inputs": [
+        "<已批准设计/接口/前置产物>"
+      ],
+      "outputs": [
+        "<源码/文档/迁移/配置/验证产物>"
+      ],
+      "acceptance_criteria": [
+        "<可客观判断的验收条件>"
+      ],
+      "test_ids": [
+        "<测试编号或不适用理由>"
+      ],
+      "risk": "L2",
+      "size": "M",
+      "exclusive_resources": [
+        "<共享契约/迁移/文件/模块等冲突键>"
+      ],
+      "allowed_paths": [
+        "crates/<crate-name>/src/**",
+        "crates/<crate-name>/tests/**"
+      ],
+      "state": "PLANNED",
+      "blocked_reasons": [],
+      "attempts": 0,
+      "completed_at": "",
+      "evidence": [],
+      "size_rationale": "",
+      "cancellation_reason": "",
+      "primary_owner": "<唯一主要责任 Crate/宿主/文档范围>",
+      "security_impact": "SI-1",
+      "required_permission": "OP-2",
+      "special_authorization_ref": ""
+    }
+  ],
+  "execution_waves": [],
+  "change_log": []
+}
