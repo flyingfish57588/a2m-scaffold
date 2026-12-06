@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "feature_id": "FEATURE-001-postgres-foundation",
-  "stage": "implementation",
+  "stage": "final",
   "baseline_revision": 1,
   "sources": {
     "requirements": "docs/features/FEATURE-001-postgres-foundation/01-需求规格与验收.md",

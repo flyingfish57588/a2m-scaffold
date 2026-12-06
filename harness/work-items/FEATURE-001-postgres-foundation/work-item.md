@@ -17,9 +17,9 @@
 
 ## 2. 当前阶段摘要
 
-- 当前阶段：`VERIFYING`
-- 当前阶段退出条件：全部 Task DONE、TC-031 在 CI PostgreSQL service 上通过、implementation 追踪校验通过；最终 Feature 验收另行执行。
-- 当前阶段产物：TASK-001~004 已 `DONE`；EV-001~EV-034 已记录；本地隔离 PostgreSQL 17.9 与 CI `postgres:17.9-alpine`（run 47655641738）上集成/故障测试均通过。
+- 当前阶段：`ACCEPTED`
+- 当前阶段退出条件：全部 Task DONE、TC-031 在 CI PostgreSQL service 上通过、`validate_traceability.py --stage final` 通过；均已满足。
+- 当前阶段产物：TASK-001~004 已 `DONE`；EV-001~EV-034 全部 `passed`；本地隔离 PostgreSQL 17.9 与 CI `postgres:17.9-alpine`（run 47655641738）上集成/故障测试均通过；验证与审查记录见 `foundations/foundation-postgres/README.md` 第 13 节。
 - G1/G2/G3/G4 批准：2026-12-06，`github:flyingfish57588`。
 - 追踪基线：`baseline_revision=1`；implementation 阶段校验通过。
 - 已核实事实：`foundation-postgres` 已实现配置、池、健康检查、事务、迁移、TLS、错误、重试与受控重导出；Workspace 声明 sqlx 0.9.1；ARCH-003 要求 Foundation 只依赖 Kernel（可选）和第三方库；CI Workflow 属于信任根。
@@ -45,8 +45,8 @@
 - 项目事实证据：`foundations/foundation-postgres/README.md`、`Cargo.toml`、`src/lib.rs`；`Cargo.toml` workspace sqlx 声明；ARCH-003；TEST-001；SEC-001。
 - 正式设计文档包：`docs/features/FEATURE-001-postgres-foundation/`（README、01-需求规格与验收、02-功能分层与Crate划分、03-功能能力清单、04-安全影响评估、05-技术设计、06-测试规范、07-设计审查与G3批准）。
 - 正式测试规范：`docs/features/FEATURE-001-postgres-foundation/06-测试规范.md`（TC-001~034）。
-- 需求交付追踪矩阵：`docs/features/FEATURE-001-postgres-foundation/10-需求交付追踪.json`（stage=implementation，baseline_revision=1，20 条关系与 EV-001~EV-034）。
-- 唯一任务计划：`task-plan.json`（plan_version=1，status=in_progress，3 Work Packages / 4 Tasks；TASK-001~004 DONE）。
+- 需求交付追踪矩阵：`docs/features/FEATURE-001-postgres-foundation/10-需求交付追踪.json`（stage=final，baseline_revision=1，20 条关系与 EV-001~EV-034）。
+- 唯一任务计划：`task-plan.json`（plan_version=1，status=completed，3 Work Packages / 4 Tasks；TASK-001~004 DONE）。
 - G4 审批工件：`g4-approval.json` + `g4-approval.json.asc`（`approved_by=github:flyingfish57588`，有效期至 2026-12-13T12:52:30Z）。
 - 追踪基线版本：1。
 - 验证证据：EV-001~EV-034 记录于追踪矩阵且均为 `passed`；TC-031 由 CI run 47655641738 的实际集成步骤证明。D-002（cargo audit/deny）仍未执行，不得报告为通过。
@@ -54,11 +54,12 @@
 
 ## 6. 任务拆解与执行计划
 
-- 当前计划版本：1（status=in_progress）。
+- 当前计划版本：1（status=completed）。
 - 追踪基线版本：1。
 - G4 批准的 Plan Version / baseline_revision：1 / 1。
 - Work Package / Task 数量：3 / 4；TASK-001~004 DONE。
-- 任务计划校验结果：`validate_task_plan.py` PASS；`validate_traceability.py --all` PASS（implementation 阶段）。
+- 任务计划校验结果：`validate_task_plan.py` PASS；`validate_traceability.py --all` PASS（final 阶段）。
+- 验证与审查报告：`foundations/foundation-postgres/README.md` 第 13 节。
 - 任务计划文件：`task-plan.json`。
 
 机器可读任务状态、依赖和执行波次只维护在 `task-plan.json`。
