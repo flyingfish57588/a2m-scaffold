@@ -81,3 +81,7 @@ bash scripts/quality/check_all.sh
 ## 7. 文档维护规则
 
 `docs/` 是唯一长期有效知识源。正式结论原位合并；不记录逐轮聊天、重复总结或已否决方案；临时材料留在当前工作项并在结束时清理。具体要求见 ARCH-006 和 DEV-001。
+
+## 8. 仓库运维参考
+
+- [仓库保护与 PR 流程](reference/仓库保护与PR流程.md)：当前 GitHub Branch Protection、Environment 和单人维护阶段的 PR 流程。
