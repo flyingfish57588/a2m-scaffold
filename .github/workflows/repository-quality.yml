@@ -42,6 +42,7 @@ jobs:
           PR_BASE_SHA: ${{ github.event.pull_request.base.sha }}
           DISPATCH_BASE_SHA: ${{ inputs.base_sha }}
           DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
+          REF_NAME: ${{ github.ref_name }}
           HEAD_SHA: ${{ github.sha }}
         run: |
           set -euo pipefail
@@ -56,8 +57,18 @@ jobs:
               echo "[ERROR] Cannot determine the repository default branch for a first push/manual run." >&2
               exit 1
             fi
-            git fetch origin "refs/heads/${DEFAULT_BRANCH}:refs/remotes/origin/${DEFAULT_BRANCH}"
-            BASE_REF="$(git merge-base "refs/remotes/origin/${DEFAULT_BRANCH}" "$HEAD_SHA")"
+            # First push to an empty repository: EVENT_BEFORE is all zeros.
+            if [[ "$EVENT_NAME" == "push" && -z "${EVENT_BEFORE//0/}" && "$REF_NAME" == "$DEFAULT_BRANCH" ]]; then
+              # Empty-repository bootstrap: the pushed default branch has no
+              # prior base. Treat HEAD as its own base; the initial import is
+              # trusted out-of-band by the repository owner.
+              BASE_REF="$HEAD_SHA"
+            else
+              if ! git show-ref --verify --quiet "refs/remotes/origin/${DEFAULT_BRANCH}"; then
+                git fetch origin "refs/heads/${DEFAULT_BRANCH}:refs/remotes/origin/${DEFAULT_BRANCH}"
+              fi
+              BASE_REF="$(git merge-base "refs/remotes/origin/${DEFAULT_BRANCH}" "$HEAD_SHA")"
+            fi
           fi
 
           if [[ -z "$BASE_REF" ]] || ! git cat-file -e "${BASE_REF}^{commit}"; then

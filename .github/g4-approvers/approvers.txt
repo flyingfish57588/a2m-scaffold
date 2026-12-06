@@ -2,3 +2,7 @@
 # Format: FULL_OPENPGP_FINGERPRINT|CANONICAL_APPROVER_ID
 # Example only (never copy): 0123456789ABCDEF0123456789ABCDEF01234567|github:project-owner
 # Empty by default: protected implementation changes fail closed until configured.
+
+# Initial bootstrap 2026-12-06: repository-owner key; fingerprint must be
+# verified out-of-band before the first G4 approval is issued.
+0E24DEC2DFC883BEB030137636DF8B5B8A2826F4|github:flyingfish57588

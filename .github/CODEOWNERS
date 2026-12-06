@@ -1,0 +1,31 @@
+# Active CODEOWNERS rules for protected repository paths.
+# Initial bootstrap: the repository owner is the sole owner of every protected area.
+# Expand to organization/security teams as the repository grows.
+
+# Trust root and CI control plane
+/.github/g4-approvers/  @flyingfish57588
+/.github/workflows/     @flyingfish57588
+/.github/rulesets/      @flyingfish57588
+/.github/CODEOWNERS     @flyingfish57588
+
+# Governance and maintenance scripts
+/scripts/authorization/ @flyingfish57588
+/scripts/ci/            @flyingfish57588
+/scripts/architecture/  @flyingfish57588
+/scripts/code/          @flyingfish57588
+/scripts/context/       @flyingfish57588
+/scripts/docs/          @flyingfish57588
+/scripts/lib/           @flyingfish57588
+/scripts/project-map/   @flyingfish57588
+/scripts/quality/       @flyingfish57588
+/scripts/security/      @flyingfish57588
+/scripts/traceability/  @flyingfish57588
+/scripts/workflow/      @flyingfish57588
+
+# Templates, architecture and process standards
+/harness/templates/     @flyingfish57588
+/docs/architecture/     @flyingfish57588
+/docs/engineering/      @flyingfish57588
+/docs/process/          @flyingfish57588
+/docs/security/         @flyingfish57588
+/AGENTS.md              @flyingfish57588
