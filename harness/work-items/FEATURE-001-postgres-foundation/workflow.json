@@ -2,7 +2,7 @@
   "workflow_id": "FEATURE-DEV-001",
   "task_id": "FEATURE-001-postgres-foundation",
   "feature_name": "Foundation PostgreSQL 通用持久化封装",
-  "current_state": "VERIFYING",
+  "current_state": "ACCEPTED",
   "resume_state": "",
   "risk_level": "L3",
   "blocking_issues": [],
@@ -47,8 +47,8 @@
       "artifact": "harness/work-items/FEATURE-001-postgres-foundation/g4-approval.json"
     }
   },
-  "verification_report": "docs/features/FEATURE-001-postgres-foundation/10-需求交付追踪.json",
-  "review_report": "",
+  "verification_report": "foundations/foundation-postgres/README.md",
+  "review_report": "foundations/foundation-postgres/README.md",
   "task_plan": "task-plan.json",
   "approved_task_plan_version": 1,
   "approved_traceability_revision": 1,

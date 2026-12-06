@@ -196,3 +196,12 @@ TEST_DATABASE_URL='postgres://user:password@127.0.0.1:5432/postgres' \
 - `unsafe_code` 禁止；生产代码禁止 `unwrap`/`expect`/`panic`/`todo`/原生浮点算术；
 - 模块划分：`config`、`credential`、`tls`、`pool`、`health`、`transaction`、`migrate`、`error`、`retry`、`observability`、`sqlx_reexport`；
 - 架构边界、格式、Clippy 和测试为强制门禁。
+
+## 13. 验证与审查记录
+
+- G1–G4 已批准（2026-12-06，`github:flyingfish57588`）；G4 签名工件见 `harness/work-items/FEATURE-001-postgres-foundation/g4-approval.json` 与 `.asc`。
+- 实施 PR：#9（TASK-001 源码）、#10（TASK-002/003 集成测试与文档）、#11（D-001 隔离 CI PostgreSQL service，独立 trust-root PR）、#12（TASK-004 验证证据）。
+- 本地验证：`cargo fmt --all -- --check`、Clippy P0、`cargo test --workspace`、隔离 PostgreSQL 17.9 上的 15 个集成/故障测试，以及完整 `scripts/quality/check_all.sh` 均通过。
+- CI 验证：PR 必需检查通过；`main` push CI 在 `postgres:17.9-alpine` 服务上执行 `integration-tests` feature；TC-031 由 GitHub Actions run 47655641738 的实际步骤证明。
+- 追踪证据：`docs/features/FEATURE-001-postgres-foundation/10-需求交付追踪.json` 的 EV-001~EV-034 全部 `passed`；`validate_traceability.py --stage final` 通过。
+- 已知限制：`cargo audit` / `cargo deny` 未安装、未执行（D-002），不得视为通过；`sqlx` 池内部可能保留密码副本，已由 G3 安全评估接受为残余风险。
