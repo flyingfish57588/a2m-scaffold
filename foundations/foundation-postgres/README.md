@@ -205,3 +205,15 @@ TEST_DATABASE_URL='postgres://user:password@127.0.0.1:5432/postgres' \
 - CI 验证：PR 必需检查通过；`main` push CI 在 `postgres:17.9-alpine` 服务上执行 `integration-tests` feature；TC-031 由 GitHub Actions run 47655641738 的实际步骤证明。
 - 追踪证据：`docs/features/FEATURE-001-postgres-foundation/10-需求交付追踪.json` 的 EV-001~EV-034 全部 `passed`；`validate_traceability.py --stage final` 通过。
 - 已知限制：`cargo audit` / `cargo deny` 未安装、未执行（D-002），不得视为通过；`sqlx` 池内部可能保留密码副本，已由 G3 安全评估接受为残余风险。
+
+## 14. As-built 差异说明
+
+G3/G4 批准的 `05-技术设计.md` 与 `06-测试规范.md` 保持不可变；本节记录实现事实与批准文档的差异，避免把 as-built 行为误读为设计承诺。
+
+- **Tracing 命名**：DSN-011 列出 `postgres.connect` / `postgres.acquire` 等 span 名；实现统一使用 `postgres.operation` span，并以低基数 `db.operation` 字段区分操作。这样避免 span 名随操作增长而扩散。
+- **受控重导出**：除 DSN-005 列出的子集外，额外重导出 `AssertSqlSafe`，用于已人工审计的动态 SQL（SQLx 0.9 要求显式标记）；字面量 SQL 不包装。
+- **集成测试隔离**：DSN-013 写的是随机 schema/表名前缀；实现改为每个测试创建并删除独立随机数据库，隔离更强。CI service 使用 `postgres:17.9-alpine`，测试账号在该隔离实例内创建/删除数据库。
+- **TLS 根证书错误**：DSN-008 允许根证书解析失败返回 `Config` 或 `Tls`；实现把 PEM 交给驱动，无效 PEM 在连接阶段呈现为 `Tls`。构建期只校验 PEM 非空。
+- **错误分类**：`Cancelled` 保留在公开 `PostgresErrorKind` 分类中，但当前 SQLx 映射不会主动产生该 kind；未分类错误归入 `Internal`。取消行为由 Drop/回滚语义处理。
+- **测试 feature**：`integration-tests` 隐含 `test-tls-disable`，使集成测试可连接隔离明文 PostgreSQL；TLS 失败测试仍显式使用 `VerifyFull` 证明默认拒绝。
+- **测试规范粒度**：G3 的 `06-测试规范.md` 只逐条记录场景与预期，未逐 TC 展开前置条件、数据、步骤和清理；实现细节以测试源码中的 `// Traceability: TC-NNN` 标记和 `tests/common/mod.rs` 为准。后续 Feature 的 G3/G4 已由独立流程门禁要求逐 TC 补全，不得沿用本 Feature 的简略格式。
