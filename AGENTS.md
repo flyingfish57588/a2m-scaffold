@@ -93,15 +93,22 @@
 
 ## 9. 验证和交付
 
-优先运行：
+完整仓库门禁（CI 同样执行）：
 
 ```bash
 bash scripts/quality/check_all.sh
 ```
 
+本地推送门禁（必须，在推送和等待 CI 之前运行）：
+
+```bash
+bash scripts/quality/check_local.sh
+```
+
+- `check_local.sh` 启动 Docker 隔离 PostgreSQL，执行 `check_all.sh` 的全部门禁后再运行 `integration-tests`；本地通过后才允许推送。CI 是权威门禁，但不能替代本地验证。
 - CI 规范以 [CI-001](docs/engineering/CI-001-自动化质量门禁与持续集成规范.md) 为准。修改 CI Workflow 必须纳入 G4 明确批准的路径与权限范围；所有第三方 Action 必须固定完整 SHA、Workflow 默认只读权限、Fork PR 不得获得 Secret。
 - PR 必须通过 Repository CI 的 Repository Policy 与 Rust Quality 两个必需 Job；仓库分支保护需由管理员在 GitHub Rulesets/Branch Protection 中实际配置，不能仅凭 Workflow 文件声称已启用。
-- 本地必须运行 `scripts/quality/check_all.sh`；Rust fmt/Clippy/Tests 未实际运行时必须报告未执行，不得用 `SKIP_RUST_CHECKS=1` 冒充完整通过。
+- 本地必须运行 `scripts/quality/check_all.sh`；涉及数据库的集成测试必须通过 `scripts/quality/check_local.sh` 在 Docker 隔离实例上执行。Rust fmt/Clippy/Tests 或集成测试未实际运行时必须报告未执行，不得用 `SKIP_RUST_CHECKS=1` 或本地未跑冒充完整通过。
 
 Feature 任务在 G3/G4/实施/最终验收阶段，还必须按 TRACE-001 执行 `validate_traceability.py --stage design|planning|implementation|final` 对应检查。G3 前使用 `design`，G4 前使用 `planning`，编码过程中对已完成 Task 使用 `implementation`，最终验收使用 `final`。不得在无对应 Feature 追踪矩阵时伪造全链路通过。
 
