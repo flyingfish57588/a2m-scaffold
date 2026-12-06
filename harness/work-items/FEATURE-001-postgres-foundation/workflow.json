@@ -58,7 +58,6 @@
     "artifact": "docs/features/FEATURE-001-postgres-foundation/04-安全影响评估.md",
     "unresolved": [
       "sqlx 池内部可能保留密码副本；G3 已接受为残余风险",
-      "D-001：CI PostgreSQL service 尚未合并，TC-031 EV 状态为 blocked",
       "D-002：cargo audit/cargo deny 未安装，未执行；不得声称通过"
     ]
   }
