@@ -2,14 +2,15 @@
   "workflow_id": "FEATURE-DEV-001",
   "task_id": "FEATURE-001-postgres-foundation",
   "feature_name": "Foundation PostgreSQL 通用持久化封装",
-  "current_state": "CAPABILITY_CATALOG",
+  "current_state": "WAIT_G2",
   "resume_state": "",
   "risk_level": "L3",
   "blocking_issues": [],
   "canonical_documents": [
     "harness/work-items/FEATURE-001-postgres-foundation/design/00-安全影响初筛.md",
     "harness/work-items/FEATURE-001-postgres-foundation/design/01-需求与范围.md",
-    "harness/work-items/FEATURE-001-postgres-foundation/design/02-功能分层与G1提案.md"
+    "harness/work-items/FEATURE-001-postgres-foundation/design/02-功能分层与G1提案.md",
+    "harness/work-items/FEATURE-001-postgres-foundation/design/03-功能能力清单.md"
   ],
   "approval_gates": {
     "G1": {
@@ -20,11 +21,11 @@
       "artifact": "harness/work-items/FEATURE-001-postgres-foundation/design/02-功能分层与G1提案.md"
     },
     "G2": {
-      "status": "not_reached",
+      "status": "pending",
       "approved_scope": "",
       "approved_by": "",
       "approved_at": "",
-      "artifact": ""
+      "artifact": "harness/work-items/FEATURE-001-postgres-foundation/design/03-功能能力清单.md"
     },
     "G3": {
       "status": "not_reached",
