@@ -1,3 +1,4 @@
+#![deny(unsafe_code)]
 #![cfg(feature = "integration-tests")]
 
 //! Transaction commit, rollback and drop semantics against isolated PostgreSQL.

@@ -1,3 +1,5 @@
+#![deny(unsafe_code)]
+
 //! Architecture constraints enforced from the crate manifests.
 
 use std::error::Error;

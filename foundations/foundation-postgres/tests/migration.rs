@@ -1,3 +1,4 @@
+#![deny(unsafe_code)]
 #![cfg(feature = "integration-tests")]
 
 //! Explicit migration execution against isolated PostgreSQL.

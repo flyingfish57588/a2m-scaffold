@@ -1,3 +1,4 @@
+#![deny(unsafe_code)]
 #![cfg(feature = "integration-tests")]
 
 //! Pool lifecycle, health and exhaustion behavior against isolated PostgreSQL.

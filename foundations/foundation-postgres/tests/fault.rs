@@ -1,3 +1,4 @@
+#![deny(unsafe_code)]
 #![cfg(feature = "integration-tests")]
 
 //! TLS and connection-failure classification against isolated PostgreSQL.

@@ -1,3 +1,5 @@
+#![deny(unsafe_code)]
+
 //! Documentation and public API compatibility contract checks.
 
 use std::error::Error;
