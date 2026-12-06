@@ -1,0 +1,60 @@
+{
+  "workflow_id": "FEATURE-DEV-001",
+  "task_id": "FEATURE-001-postgres-foundation",
+  "feature_name": "Foundation PostgreSQL 通用持久化封装",
+  "current_state": "WAIT_G1",
+  "resume_state": "",
+  "risk_level": "L3",
+  "blocking_issues": [],
+  "canonical_documents": [
+    "harness/work-items/FEATURE-001-postgres-foundation/design/00-安全影响初筛.md",
+    "harness/work-items/FEATURE-001-postgres-foundation/design/01-需求与范围.md",
+    "harness/work-items/FEATURE-001-postgres-foundation/design/02-功能分层与G1提案.md"
+  ],
+  "approval_gates": {
+    "G1": {
+      "status": "pending",
+      "approved_scope": "",
+      "approved_by": "",
+      "approved_at": "",
+      "artifact": "harness/work-items/FEATURE-001-postgres-foundation/design/02-功能分层与G1提案.md"
+    },
+    "G2": {
+      "status": "not_reached",
+      "approved_scope": "",
+      "approved_by": "",
+      "approved_at": "",
+      "artifact": ""
+    },
+    "G3": {
+      "status": "not_reached",
+      "approved_scope": "",
+      "approved_by": "",
+      "approved_at": "",
+      "artifact": ""
+    },
+    "G4": {
+      "status": "not_reached",
+      "approved_scope": "",
+      "approved_by": "",
+      "approved_at": "",
+      "artifact": "harness/work-items/FEATURE-001-postgres-foundation/g4-approval.json"
+    }
+  },
+  "verification_report": "",
+  "review_report": "",
+  "task_plan": "task-plan.json",
+  "approved_task_plan_version": null,
+  "approved_traceability_revision": null,
+  "security_impact_level": "SI-2",
+  "security_assessment": {
+    "status": "screened",
+    "artifact": "harness/work-items/FEATURE-001-postgres-foundation/design/00-安全影响初筛.md",
+    "unresolved": [
+      "凭据类型的最终封装方式待 G3 设计确认",
+      "CI PostgreSQL 测试服务由独立 trust-root PR 提供，待排期",
+      "测试环境 TLS 关闭机制待 G3 设计确认",
+      "迁移执行 API 的具体形态待 G3 设计确认"
+    ]
+  }
+}
